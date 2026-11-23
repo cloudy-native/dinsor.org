@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import alphareversiShot from "../assets/images/alphareversi.png";
 import thelucidlensComShot from "../assets/images/thelucidlens.com.jpg";
 import fallingtreestudioComShot from "../assets/images/fallingtreestudio.com.png";
 import dinsorDesignShot from "../assets/images/dinsor-design.png";
@@ -20,7 +21,7 @@ import magbaUkShot from "../assets/images/magba.uk.png";
 export interface Portfolio {
 	/** Display title */
 	title: string;
-	/** Live site URL */
+	/** Live site URL, or a path on this site (opens in the same tab) */
 	url: string;
 	/** Short blurb (no tech stack) */
 	description: string;
@@ -37,6 +38,13 @@ export interface Portfolio {
  * Toggle `featured: true` to promote a project into the featured row.
  */
 export const portfolios: Portfolio[] = [
+	{
+		title: "AlphaReversi",
+		url: "/alphareversi/",
+		description: "Othello against a self-taught engine. 13 levels, review, and online play.",
+		image: alphareversiShot,
+		featured: true,
+	},
 	{
 		title: "The Lucid Lens",
 		url: "https://thelucidlens.com",
@@ -82,6 +90,13 @@ export const portfolios: Portfolio[] = [
 		description:
 			"A searchable news aggregator for Donald Trump's second term.",
 		image: byedonaldComShot,
+  },
+  {
+		title: "Lingo Lotus",
+		url: "https://lingolotus.com",
+		description:
+			"Interactive language learning with flashcard decks you can study from either side of the translation.",
+		image: lingolotusComShot,
 	},
 	{
 		title: "Brand Boffin",
@@ -104,13 +119,13 @@ export const portfolios: Portfolio[] = [
 			"Retirement planning tools. Set savings and goals, tweak economic conditions, and see the long-term plan.",
 		image: retireGuruShot,
 	},
-	{
-		title: "Weather Wombat",
-		url: "https://weatherwombat.com",
-		description:
-			"Historical climate data and trends since records began — weather from 1750 for thousands of cities.",
-		image: weatherwombatComShot,
-	},
+	// {
+	// 	title: "Weather Wombat",
+	// 	url: "https://weatherwombat.com",
+	// 	description:
+	// 		"Historical climate data and trends since records began — weather from 1750 for thousands of cities.",
+	// 	image: weatherwombatComShot,
+	// },
 	{
 		title: "Timezone Guru",
 		url: "https://timezone.guru",
@@ -125,20 +140,13 @@ export const portfolios: Portfolio[] = [
 			"Accessible, harmonious color themes — find cohesive combinations without the finickiness.",
 		image: chakrathemesComShot,
 	},
-	{
-		title: "Baremetal Help",
-		url: "https://baremetal.help",
-		description:
-			"Guides and patterns for bringing up enterprise cloud infrastructure from the ground up.",
-		image: baremetalHelpShot,
-	},
-	{
-		title: "Lingo Lotus",
-		url: "https://lingolotus.com",
-		description:
-			"Interactive language learning with flashcard decks you can study from either side of the translation.",
-		image: lingolotusComShot,
-	},
+	// {
+	// 	title: "Baremetal Help",
+	// 	url: "https://baremetal.help",
+	// 	description:
+	// 		"Guides and patterns for bringing up enterprise cloud infrastructure from the ground up.",
+	// 	image: baremetalHelpShot,
+	// },
 	{
 		title: "Trump Wisdom",
 		url: "https://trumpwisdom.com",

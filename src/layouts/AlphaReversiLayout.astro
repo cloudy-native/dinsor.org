@@ -1,0 +1,85 @@
+---
+// Layout for the AlphaReversi iOS app pages at dinsor.org/alphareversi/.
+import { getImage } from "astro:assets";
+import "dinsor-design/dist/dinsor.css";
+import "../styles/site.css";
+import ogAsset from "../assets/images/alphareversi/og.png";
+
+interface Props {
+	title: string;
+	description: string;
+	jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, jsonLd } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://dinsor.org").href;
+const active = Astro.url.pathname.replace(/\/$/, "");
+
+const og = await getImage({ src: ogAsset, width: 1200, height: 630, format: "jpeg" });
+const ogImage = new URL(og.src, Astro.site ?? "https://dinsor.org").href;
+
+// Set at launch so the site never links to a missing App Store listing.
+const appStoreID = import.meta.env.PUBLIC_APP_STORE_ID;
+
+const links = [
+	{ href: "/alphareversi/", label: "Overview" },
+	{ href: "/alphareversi/support/", label: "Support" },
+	{ href: "/alphareversi/privacy/", label: "Privacy" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="canonical" href={canonical} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:alt" content="AlphaReversi — Othello for iPhone and iPad" />
+		<meta property="og:locale" content="en_US" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		{appStoreID && <meta name="apple-itunes-app" content={`app-id=${appStoreID}`} />}
+		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+	</head>
+	<body>
+		<a class="skip" href="#content">Skip to content</a>
+		<header class="inner site-header">
+			<a class="wordmark" href="/alphareversi/">AlphaReversi</a>
+			<nav aria-label="Primary">
+				{
+					links.map(({ href, label }) => (
+						<a href={href} aria-current={active === href.replace(/\/$/, "") ? "page" : undefined}>
+							{label}
+						</a>
+					))
+				}
+			</nav>
+		</header>
+		<main id="content" class="inner">
+			<slot />
+		</main>
+		<footer class="inner site-footer">
+			<div class="foot">
+				<div class="colophon">
+					<div class="links">
+						<a href="/alphareversi/support/">Support</a> &middot;
+						<a href="/alphareversi/privacy/">Privacy</a> &middot;
+						<a href="mailto:support@dinsor.org">support@dinsor.org</a>
+					</div>
+					<p class="ethos">AlphaReversi is made by <a href="/">Dinsor</a>.</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

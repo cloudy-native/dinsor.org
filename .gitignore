@@ -26,5 +26,10 @@ bun.lockb
 
 .vscode
 
+# Local launch env (see .env.example)
+.env
+
 # Astro generated types / cache
 .astro
+
+.playwright-mcp/

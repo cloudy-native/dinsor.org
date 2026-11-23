@@ -229,7 +229,10 @@
 
 /* About and Technology pages */
 .docs-prose { max-width: var(--layout-measure); }
-.docs-prose .lede { margin-top: var(--space-16); }
+.docs-prose .lede {
+  margin-top: var(--space-24);
+  margin-bottom: var(--space-48);
+}
 .docs-prose section + section { margin-top: var(--space-48); }
 .docs-prose h2 { margin-bottom: var(--space-16); }
 .docs-prose p + p { margin-top: var(--space-16); }
@@ -421,4 +424,52 @@
 
 @media (max-width: 479px) {
   .demo-grid { grid-template-columns: 1fr; }
+}
+
+/* AlphaReversi app pages */
+.app-hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+}
+.app-hero > div { min-width: 0; }
+.app-hero .app-icon {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 22%;
+}
+.app-hero .lede { margin-top: var(--space-8); }
+.app-section { margin-top: var(--space-64); }
+.app-section h2 { margin-bottom: var(--space-24); }
+.app-shots {
+  display: flex;
+  gap: var(--space-16);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-8);
+}
+.app-shots img {
+  flex: none;
+  width: 200px;
+  height: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  scroll-snap-align: start;
+}
+.docs-prose > section:first-of-type { margin-top: var(--space-48); }
+.app-hero-tags { margin-top: var(--space-16); }
+.app-hero-actions { margin-top: var(--space-24); }
+.app-strength { max-width: 58ch; }
+.app-strength h2 { margin-bottom: var(--space-12); }
+.app-copy { max-width: 58ch; }
+.app-cta { display: flex; }
+.app-store-link { max-width: 320px; }
+.faq-group + .faq-group { margin-top: var(--space-32); }
+.faq-group h3 { margin-bottom: var(--space-16); }
+.table-wrap { overflow-x: auto; }
+
+@media (max-width: 560px) {
+  .app-hero { flex-direction: column; align-items: flex-start; }
 }

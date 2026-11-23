@@ -1,0 +1,226 @@
+---
+import Layout from "../../layouts/AlphaReversiLayout.astro";
+
+const title = "AlphaReversi Privacy Policy";
+const description =
+	"AlphaReversi collects no analytics or tracking. Progress stays in your iCloud; online games use Apple's Game Center.";
+---
+
+<Layout title={title} description={description}>
+	<div class="docs">
+		<article class="docs-prose">
+			<h1>Privacy Policy</h1>
+			<p class="lede">
+				AlphaReversi is built to keep your play private. We do not collect analytics,
+				show advertising, or track you. This policy explains the places where data is
+				involved: your iCloud, Apple's Game Center when you play online, and email you
+				choose to send us.
+			</p>
+			<p class="caption">Effective 23 November 2026. Last updated 23 November 2026.</p>
+
+			<section id="who">
+				<h2>Who we are</h2>
+				<p>
+					AlphaReversi is made by Stephen Harrison (Dinsor), Bangkok, Thailand.
+					Privacy questions: <a href="mailto:support@dinsor.org?subject=AlphaReversi%20privacy">support@dinsor.org</a>.
+				</p>
+			</section>
+
+			<section id="collect">
+				<h2>The short version</h2>
+				<ul>
+					<li>There is no AlphaReversi account.</li>
+					<li>We do not use analytics or advertising SDKs, and we do not track you across apps or websites.</li>
+					<li>Finished games, review analysis, achievements, rating, and settings sync through your private iCloud. We cannot read them.</li>
+					<li>A game in progress stays on your device.</li>
+					<li>Online games use Apple's Game Center. Apple shares your Game Center nickname and your moves with your opponent; we do not run a server for online play and do not receive them.</li>
+					<li>We only see what you email us.</li>
+				</ul>
+			</section>
+
+			<section id="stored">
+				<h2>What is stored, and where</h2>
+				<div class="table-wrap">
+					<table class="table">
+						<thead>
+							<tr>
+								<th scope="col">Data</th>
+								<th scope="col">Where</th>
+								<th scope="col">Why</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Game in progress, settings, local caches</td>
+								<td>Your device</td>
+								<td>To play and resume</td>
+							</tr>
+							<tr>
+								<td>Finished games, review analysis, achievements, rating, settings</td>
+								<td>Your private iCloud</td>
+								<td>To sync between your devices</td>
+							</tr>
+							<tr>
+								<td>Online match moves, Game Center nickname, match ID</td>
+								<td>Apple Game Center; the finished game and opponent nickname are saved in your iCloud history</td>
+								<td>To run the match</td>
+							</tr>
+							<tr>
+								<td>Support email and report</td>
+								<td>Our inbox</td>
+								<td>To reply and fix problems</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="device">
+				<h2>On your device</h2>
+				<p>
+					A game in progress and local settings are stored on your device. Deleting the
+					app removes them.
+				</p>
+			</section>
+
+			<section id="icloud">
+				<h2>iCloud</h2>
+				<p>
+					If iCloud is on, your finished games, review analysis, achievements, rating,
+					and settings are stored in your own private iCloud account through CloudKit.
+					Apple holds that data under
+					<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's privacy policy</a>.
+					We cannot read it. You can turn iCloud off for AlphaReversi or delete its data
+					in Settings → Apple Account → iCloud → Manage Account Storage.
+				</p>
+			</section>
+
+			<section id="game-center">
+				<h2>Game Center and online play</h2>
+				<p>
+					Online play is optional and uses Apple's Game Center. When you sign in, Apple
+					makes your Game Center nickname and player identifier available to the app;
+					the app uses them only to run the match. Moves are exchanged through Game
+					Center, and your opponent can see your nickname and your moves. When an online
+					game finishes, the opponent's nickname and the match ID are saved with that
+					game in your iCloud history.
+				</p>
+				<p>
+					If you choose <strong>Invite a friend</strong>, the app asks Apple for your Game
+					Center friends so you can pick someone; the list is used only for that screen
+					and is not saved or sent to us. There is no chat or voice in AlphaReversi.
+					Apple handles Game Center under
+					<a href="https://www.apple.com/legal/privacy/data/en/game-center/" target="_blank" rel="noopener noreferrer">Game Center &amp; Privacy</a>
+					and its terms. You can manage Game Center, friend sharing, and multiplayer
+					restrictions in Settings → Game Center; parents can use Screen Time.
+				</p>
+			</section>
+
+			<section id="email">
+				<h2>Emails and problem reports</h2>
+				<p>
+					If you use <strong>Report a problem</strong> or email
+					support@dinsor.org, we receive your email address, your message, and the
+					report you choose to send. The report can include app version and build,
+					device model, iOS version, locale, settings, rating, the current game's level,
+					colour and moves, a last-session crash summary, and iOS crash or hang
+					diagnostics. Nothing is sent unless you choose to send it. We use it only to
+					reply and fix problems, and we do not share or sell it. Our email provider
+					processes it on our behalf and is required to protect it to the same standard
+					described here.
+				</p>
+				<p>
+					We keep support email while we handle the issue and for up to 12 months after
+					it is closed, then delete it. You can ask us to delete it sooner.
+				</p>
+			</section>
+
+			<section id="diagnostics">
+				<h2>Diagnostics</h2>
+				<p>
+					iOS may provide crash and hang diagnostics to the app through MetricKit. They
+					stay on your device and are only included if you choose to send a report. We do
+					not upload them.
+				</p>
+			</section>
+
+			<section id="never">
+				<h2>What we never do</h2>
+				<p>
+					We do not use analytics or advertising SDKs, build profiles, sell data, or
+					track you across other companies' apps or websites. We do not ask for App
+					Tracking Transparency permission because we do not track you.
+				</p>
+			</section>
+
+			<section id="children">
+				<h2>Children</h2>
+				<p>
+					AlphaReversi is suitable for all ages. We do not knowingly collect personal
+					information from children. Online play is optional and handled by Game Center;
+					parents can restrict Game Center multiplayer and friend features with Screen
+					Time.
+				</p>
+			</section>
+
+			<section id="choices">
+				<h2>Your choices</h2>
+				<ul>
+					<li>Turn off iCloud for AlphaReversi in Settings.</li>
+					<li>Delete its iCloud data in Settings → Apple Account → iCloud → Manage Account Storage.</li>
+					<li>Reset rating or achievements in the app.</li>
+					<li>Delete the app to remove local data.</li>
+					<li>Sign out of Game Center or turn off Share Friends List.</li>
+					<li>Ask us to delete support email.</li>
+				</ul>
+				<p>
+					If you are in the EU, UK, California, Thailand, or another jurisdiction with
+					privacy rights, you may have additional rights. Contact us.
+				</p>
+			</section>
+
+			<section id="retention">
+				<h2>Retention</h2>
+				<p>
+					iCloud and Game Center data are kept until you delete them or your Apple
+					account, under Apple's retention. Local data is kept until you delete the app.
+					Support email is kept as described above.
+				</p>
+			</section>
+
+			<section id="third-parties">
+				<h2>Third parties</h2>
+				<p>
+					Apple provides iCloud, Game Center, MetricKit, and the App Store under Apple's
+					privacy policy. Our email provider processes support email on our behalf under
+					the same protection standard. We do not use analytics, advertising, or
+					data-broker services.
+				</p>
+			</section>
+
+			<section id="transfers">
+				<h2>International transfers</h2>
+				<p>
+					Apple may process iCloud and Game Center data in the United States and other
+					countries under its privacy policy. We handle support email in Thailand.
+				</p>
+			</section>
+
+			<section id="changes">
+				<h2>Changes</h2>
+				<p>
+					We will post changes here and update the date. If a change materially affects
+					your data, we will describe it.
+				</p>
+			</section>
+
+			<section id="contact">
+				<h2>Contact</h2>
+				<p>
+					Questions about privacy:
+					<a href="mailto:support@dinsor.org?subject=AlphaReversi%20privacy">support@dinsor.org</a>.
+				</p>
+			</section>
+		</article>
+	</div>
+</Layout>

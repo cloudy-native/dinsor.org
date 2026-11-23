@@ -1,0 +1,16 @@
+---
+interface Props {
+	url?: string;
+	class?: string;
+}
+
+const { url, class: className } = Astro.props;
+---
+
+{
+	url && (
+		<a class={className ?? "btn primary app-store-link"} href={url} rel="noopener">
+			Download on the App Store
+		</a>
+	)
+}

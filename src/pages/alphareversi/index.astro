@@ -1,0 +1,184 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/AlphaReversiLayout.astro";
+import AppStoreLink from "../../components/AppStoreLink.astro";
+import icon from "../../assets/images/alphareversi/icon.png";
+import home from "../../assets/images/alphareversi/home.png";
+import newGame from "../../assets/images/alphareversi/newgame.png";
+import midgame from "../../assets/images/alphareversi/game-midgame.png";
+import review from "../../assets/images/alphareversi/review.png";
+import online from "../../assets/images/alphareversi/online.png";
+import achievements from "../../assets/images/alphareversi/achievements.png";
+import night from "../../assets/images/alphareversi/night.png";
+
+const title = "AlphaReversi — 13 levels of Othello";
+const description =
+	"Free Othello for iPhone and iPad. 13 levels, 39 achievements, move-by-move review, online play through Game Center, and no tracking.";
+
+// Set at launch so the page never links to a missing App Store listing.
+const appStoreURL = import.meta.env.PUBLIC_APP_STORE_URL;
+
+// Add or reorder screenshots here. Images live in src/assets/images/alphareversi/.
+const screenshots = [
+	{ src: home, alt: "Home screen with rating, Play online, and 10 of 39 achievements" },
+	{ src: newGame, alt: "New game screen listing all 13 levels from Starter to Max" },
+	{ src: midgame, alt: "A game against Club with the board, score, and Hint, Undo, and Analysis controls" },
+	{ src: review, alt: "Review screen showing winning chances, the best move, and mistakes" },
+	{ src: online, alt: "Play online screen with Play anyone and Invite a friend" },
+	{ src: achievements, alt: "Achievements screen showing 17 of 39 unlocked and the rating graph" },
+	{ src: night, alt: "Night mode game with a dim board and warm discs" },
+];
+
+const features = [
+	{
+		name: "13 levels",
+		subtitle: "Starter to Max",
+		what: "Start at Starter or Learner, work through Club and Expert, and finish at Max. The top levels don't go easy.",
+	},
+	{
+		name: "Review every game",
+		subtitle: "Learn from the losses",
+		what: "A move-by-move win-chance graph, your mistakes and missed chances, the engine's best move, and Try again to replay the position.",
+	},
+	{
+		name: "Hint, Undo, Analysis",
+		subtitle: "Help when you want it",
+		what: "Ask for a hint, take a move back, or open Analysis without disturbing the game.",
+	},
+	{
+		name: "Your rating",
+		subtitle: "Elo against the computer",
+		what: "Every finished computer game counts. Friend, online, and practice games don't. Reset it in Settings.",
+	},
+	{
+		name: "Play a friend",
+		subtitle: "Same device or online",
+		what: "Pass one iPhone or iPad, or play through Game Center. Play-anyone games use a 30-second clock; friend games are untimed.",
+	},
+	{
+		name: "39 achievements",
+		subtitle: "Ten hidden Mysteries",
+		what: "First Flip, Hot Streak, Corner Office, Pure Skill, Beat Max, and more — plus ten that stay secret until you earn them.",
+	},
+	{
+		name: "iCloud and night mode",
+		subtitle: "Everywhere you play",
+		what: "Finished games, review analysis, achievements, rating, and settings sync through iCloud. Night mode dims the board for evening play.",
+	},
+	{
+		name: "Private by design",
+		subtitle: "No accounts, ads, or tracking",
+		what: "No analytics and no tracking. Progress stays in your iCloud; online games go through Game Center.",
+		href: "/alphareversi/privacy/",
+	},
+];
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "SoftwareApplication",
+	name: "AlphaReversi",
+	operatingSystem: "iOS 17.0 or later",
+	applicationCategory: "GameApplication",
+	description,
+	url: "https://dinsor.org/alphareversi/",
+	offers: {
+		"@type": "Offer",
+		price: "0",
+		priceCurrency: "USD",
+	},
+	publisher: {
+		"@type": "Person",
+		name: "Stephen Harrison",
+		alternateName: "Dinsor",
+	},
+	...(appStoreURL ? { downloadUrl: appStoreURL } : {}),
+};
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd}>
+	<section class="app-hero">
+		<Image class="app-icon" src={icon} alt="AlphaReversi app icon" width={128} height={128} format="webp" loading="eager" fetchpriority="high" />
+		<div>
+			<h1>AlphaReversi</h1>
+			<p class="lede">
+				<strong>13 levels. 39 achievements. One genuinely strong engine.</strong><br />
+				Othello for iPhone and iPad. Free.
+			</p>
+			<div class="row app-hero-tags">
+				<span class="tag quiet">iOS 17+</span>
+				<span class="tag quiet">iPhone and iPad</span>
+				<span class="tag quiet">No ads</span>
+				<span class="tag quiet">No tracking</span>
+			</div>
+			{appStoreURL && <div class="app-hero-actions"><AppStoreLink url={appStoreURL} /></div>}
+		</div>
+	</section>
+
+	<section class="app-section" aria-labelledby="strength-title">
+		<div class="notice app-strength">
+			<h2 id="strength-title">Easy to start. Hard to beat.</h2>
+			<p>
+				The bottom of the ladder is gentle. The top is not. Max is the full engine — deep
+				search, exact endgame play, and up to two seconds a move. Beating it means
+				something.
+			</p>
+		</div>
+	</section>
+
+	<section class="app-section" aria-labelledby="shots-title">
+		<h2 id="shots-title">Screenshots</h2>
+		<div class="app-shots">
+			{
+				screenshots.map((shot) => (
+					<Image src={shot.src} alt={shot.alt} width={230} widths={[230, 460]} sizes="230px" format="webp" loading="lazy" />
+				))
+			}
+		</div>
+	</section>
+
+	<section class="app-section" aria-labelledby="features-title">
+		<h2 id="features-title">What's inside</h2>
+		<ol class="features">
+			{
+				features.map((feature) => (
+					<li>
+						<p class="name">
+							{feature.name}
+							<small>{feature.subtitle}</small>
+						</p>
+						<p class="what">
+							{feature.what}
+							{feature.href && <> <a href={feature.href}>Read the privacy policy</a>.</>}
+						</p>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section class="app-section" aria-labelledby="learned-title">
+		<h2 id="learned-title">How it learned</h2>
+		<p class="app-copy">
+			AlphaReversi learned Othello the hard way: it started with the rules and a blank
+			board, played itself, and kept the versions that won. It plays the whole game — not
+			a scripted opening with a weak middle — and it runs on your device, so games against
+			the computer work offline.
+		</p>
+	</section>
+
+	<section class="app-section" aria-labelledby="help-title">
+		<h2 id="help-title">Help</h2>
+		<p>
+			Questions, problems, or ideas? See <a href="/alphareversi/support/">support</a>
+			or email <a href="mailto:support@dinsor.org?subject=AlphaReversi">support@dinsor.org</a>.
+		</p>
+	</section>
+
+	{
+		appStoreURL && (
+			<section class="app-section app-cta" aria-label="Download AlphaReversi">
+				<AppStoreLink url={appStoreURL} />
+			</section>
+		)
+	}
+</Layout>
