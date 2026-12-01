@@ -1,5 +1,6 @@
 import type { ImageMetadata } from "astro";
 import alphareversiShot from "../assets/images/alphareversi.png";
+import bytewiseShot from "../assets/images/bytewise.png";
 import thelucidlensComShot from "../assets/images/thelucidlens.com.jpg";
 import fallingtreestudioComShot from "../assets/images/fallingtreestudio.com.png";
 import dinsorDesignShot from "../assets/images/dinsor-design.png";
@@ -38,6 +39,13 @@ export interface Portfolio {
  * Toggle `featured: true` to promote a project into the featured row.
  */
 export const portfolios: Portfolio[] = [
+	{
+		title: "ByteWise",
+		url: "/bytewise/",
+		description: "See what’s filling your Mac: where, what kind, how old, and what’s duplicated. Cleans up to the Trash.",
+		image: bytewiseShot,
+		featured: true,
+	},
 	{
 		title: "AlphaReversi",
 		url: "/alphareversi/",

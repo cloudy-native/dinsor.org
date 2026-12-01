@@ -1,0 +1,191 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/ByteWiseLayout.astro";
+import AppStoreLink from "../../components/AppStoreLink.astro";
+import icon from "../../assets/images/bytewise/icon.png";
+import space from "../../assets/images/bytewise/space.png";
+import radial from "../../assets/images/bytewise/radial.png";
+import kinds from "../../assets/images/bytewise/kinds.png";
+import age from "../../assets/images/bytewise/age.png";
+import duplicates from "../../assets/images/bytewise/duplicates.png";
+import cleanup from "../../assets/images/bytewise/cleanup.png";
+
+const title = "ByteWise — see what’s filling your Mac";
+const description =
+	"A fast, native disk space analyser for macOS. Find what’s big, what’s old, what’s duplicated, and what your tools can rebuild, then move it to the Trash. Nothing leaves your Mac.";
+
+// Set at launch so the page never links to a missing App Store listing.
+const appStoreURL = import.meta.env.PUBLIC_BYTEWISE_APP_STORE_URL;
+
+// Images live in src/assets/images/bytewise/. Captured from a demo folder, not real files.
+const screenshots = [
+	{ src: radial, caption: "Radial map: the same data as rings, one level per ring." },
+	{ src: kinds, caption: "Kinds: which kinds of files take the most space, and the biggest of each." },
+	{ src: age, caption: "Age: what you haven’t opened or changed in months or years, biggest first." },
+	{ src: duplicates, caption: "Duplicates: identical files and folders, with the oldest copy kept by default." },
+	{ src: cleanup, caption: "Insights: build folders, caches, and old downloads that are safe to clear." },
+];
+
+const features = [
+	{
+		name: "Fast",
+		subtitle: "Millions of files in seconds",
+		what: "ByteWise reads folders in parallel, one batch of entries per system call, so a full home folder takes seconds rather than minutes.",
+	},
+	{
+		name: "Treemap and radial map",
+		subtitle: "Where the space is",
+		what: "Every folder and file drawn to scale. The bigger something is, the brighter it is. Double-click to go straight to any folder; Back, Forward, and the breadcrumb take you home.",
+	},
+	{
+		name: "Kinds",
+		subtitle: "What the space is",
+		what: "Video, disk images, AI models, archives, build folders, and more, ranked by size, with the top extensions and the largest items of each kind.",
+	},
+	{
+		name: "Age",
+		subtitle: "What you’ve stopped using",
+		what: "A folder is as old as the last time anything inside it was opened or changed. See how much hasn’t been touched in six months, a year, or five, and where it is.",
+	},
+	{
+		name: "Duplicates",
+		subtitle: "Checked byte for byte",
+		what: "Identical files are confirmed with a full SHA-256 hash, and identical folders are found too. Copies that are APFS clones already share storage, so they aren’t counted as waste.",
+	},
+	{
+		name: "Developer-aware",
+		subtitle: "node_modules, target, DerivedData",
+		what: "Build and dependency folders are measured but kept closed, so they don’t swamp the view. Open one with a click when you want to look inside.",
+	},
+	{
+		name: "Safe cleanup",
+		subtitle: "Always the Trash",
+		what: "ByteWise never deletes anything. Items go to the Trash after you confirm, so you can put them back until you empty it.",
+	},
+	{
+		name: "Private by design",
+		subtitle: "Nothing leaves your Mac",
+		what: "No accounts, analytics, or network access. Scan results live in memory and are gone when you quit.",
+		href: "/bytewise/privacy/",
+	},
+];
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "SoftwareApplication",
+	name: "ByteWise",
+	operatingSystem: "macOS 15 or later",
+	applicationCategory: "UtilitiesApplication",
+	description,
+	url: "https://dinsor.org/bytewise/",
+	publisher: {
+		"@type": "Person",
+		name: "Stephen Harrison",
+		alternateName: "Dinsor",
+	},
+	...(appStoreURL ? { downloadUrl: appStoreURL } : {}),
+};
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd}>
+	<section class="app-hero">
+		<Image class="app-icon" src={icon} alt="ByteWise app icon" width={128} height={128} format="webp" loading="eager" fetchpriority="high" />
+		<div>
+			<h1>ByteWise</h1>
+			<p class="lede">
+				<strong>See what’s filling your Mac. Clean it up safely.</strong><br />
+				A fast, native disk space analyser for macOS.
+			</p>
+			<div class="row app-hero-tags">
+				<span class="tag quiet">macOS 15+</span>
+				<span class="tag quiet">Native Swift</span>
+				<span class="tag quiet">No tracking</span>
+				<span class="tag quiet">Trash, never delete</span>
+			</div>
+			{appStoreURL && <div class="app-hero-actions"><AppStoreLink url={appStoreURL} label="Download on the Mac App Store" /></div>}
+		</div>
+	</section>
+
+	<Image
+		class="app-hero-shot"
+		src={space}
+		alt="ByteWise showing a home folder as a list beside a treemap, with Movies, Projects, and Downloads as the largest folders"
+		widths={[720, 1440, 2160]}
+		sizes="(max-width: 1100px) 100vw, 1100px"
+		format="webp"
+		loading="eager"
+	/>
+
+	<section class="app-section" aria-labelledby="questions-title">
+		<div class="notice app-strength">
+			<h2 id="questions-title">Answers, not just pictures.</h2>
+			<p>
+				Most disk tools draw a map and leave the rest to you. ByteWise answers the
+				questions you actually have: where the space went, what kind of files are
+				taking it, what you haven’t touched in years, what’s duplicated, and what your
+				tools will happily rebuild.
+			</p>
+		</div>
+	</section>
+
+	<section class="app-section" aria-labelledby="shots-title">
+		<h2 id="shots-title">Screenshots</h2>
+		<div class="app-shots wide">
+			{
+				screenshots.map((shot) => (
+					<figure>
+						<Image src={shot.src} alt={shot.caption} width={480} widths={[480, 960]} sizes="480px" format="webp" loading="lazy" />
+						<figcaption>{shot.caption}</figcaption>
+					</figure>
+				))
+			}
+		</div>
+	</section>
+
+	<section class="app-section" aria-labelledby="features-title">
+		<h2 id="features-title">What’s inside</h2>
+		<ol class="features">
+			{
+				features.map((feature) => (
+					<li>
+						<p class="name">
+							{feature.name}
+							<small>{feature.subtitle}</small>
+						</p>
+						<p class="what">
+							{feature.what}
+							{feature.href && <> <a href={feature.href}>Read the privacy policy</a>.</>}
+						</p>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section class="app-section" aria-labelledby="access-title">
+		<h2 id="access-title">No surprise permission prompts</h2>
+		<p class="app-copy">
+			macOS protects some folders, like Desktop, Documents, Mail, and Photos, and
+			asks before an app opens them. ByteWise doesn’t trigger a string of those
+			prompts. It skips protected folders and cloud storage, never opens other
+			drives or network shares, and marks what it skipped. To include everything,
+			give ByteWise Full Disk Access once in System Settings.
+		</p>
+	</section>
+
+	<section class="app-section" aria-labelledby="help-title">
+		<h2 id="help-title">Help</h2>
+		<p>
+			Questions, problems, or ideas? See <a href="/bytewise/support/">support</a>
+			or email <a href="mailto:support@dinsor.org?subject=ByteWise">support@dinsor.org</a>.
+		</p>
+	</section>
+
+	{
+		appStoreURL && (
+			<section class="app-section app-cta" aria-label="Download ByteWise">
+				<AppStoreLink url={appStoreURL} label="Download on the Mac App Store" />
+			</section>
+		)
+	}
+</Layout>

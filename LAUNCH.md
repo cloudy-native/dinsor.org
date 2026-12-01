@@ -80,3 +80,45 @@ bun run preview
 - [ ] No AlphaReversi account exists; Game Center accounts are managed by Apple
 - [ ] App Store privacy label matches the policy
 - [ ] No tracking, no ATT prompt
+
+---
+
+# ByteWise launch checklist
+
+Pages: `/bytewise/`, `/bytewise/support/`, `/bytewise/privacy/`. Screenshots are 2880×1800
+captures of a synthetic demo folder (see `mac-disk-analyser/scripts/make-demo.sh`), so no
+real files appear; they also meet the Mac App Store screenshot size.
+
+## Status
+
+- [x] Overview, support FAQ, and privacy policy written
+- [x] Icon, OG image, portfolio card, screenshots installed
+- [x] App Store CTA gated behind `PUBLIC_BYTEWISE_APP_STORE_URL`
+- [ ] Mac App Store build is sandboxed (see note below) and the copy re-checked against it
+- [ ] App Store listing exists; `PUBLIC_BYTEWISE_APP_STORE_URL` / `_ID` set in the build
+
+## App Store Connect
+
+- **Privacy Policy URL:** https://dinsor.org/bytewise/privacy/
+- **Support URL:** https://dinsor.org/bytewise/support/
+- **Marketing URL:** https://dinsor.org/bytewise/
+- **Privacy label:** Data Not Collected (no network access, no analytics).
+- **Category:** Utilities.
+
+## Sandbox note
+
+Mac App Store apps must be sandboxed. A sandboxed ByteWise can only scan folders the user
+picks (Open panel / security-scoped bookmarks), so "Macintosh HD" and "Home" need to go
+through a folder picker, and the Full Disk Access wording on the support and privacy pages
+should be checked against the sandboxed build before submission.
+
+## Verification
+
+```sh
+bun run build
+bun run preview
+```
+
+- [ ] `/bytewise/`, `/bytewise/support/`, `/bytewise/privacy/` load
+- [ ] 375px and 1280px: no horizontal overflow; screenshot strip scrolls
+- [ ] Links: support/privacy cross-links, mailto, Apple privacy
