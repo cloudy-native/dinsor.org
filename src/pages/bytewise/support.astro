@@ -59,8 +59,8 @@ const groups = [
 				a: "No. Everything you remove goes to the Trash after you confirm, and you can put it back from the Trash until you empty it. The space is freed when you empty the Trash.",
 			},
 			{
-				q: "What are Build & dependency folders?",
-				a: "Folders your tools rebuild automatically: node_modules, Rust and Maven target folders, SwiftPM .build, CocoaPods Pods, Python virtualenvs and caches, Next.js and similar framework caches, and Xcode DerivedData. A folder like build or dist only counts when the project file that creates it, such as package.json, is right next to it.",
+				q: "What counts as Developer temp?",
+				a: "Folders coding tools create and rebuild on demand: node_modules, Rust and Maven target folders, Swift .build, CocoaPods Pods, Python environments and caches, Next.js and similar caches, and Xcode DerivedData. Each one is checked three ways before it’s listed: the name, the project file that creates it right beside it (package.json, Cargo.toml…), and the tool’s own marker inside (a lock file or cache tag). Folders with generic names such as build, dist, or out are never listed on their name alone.",
 			},
 			{
 				q: "Why is node_modules (or .git) shown closed?",

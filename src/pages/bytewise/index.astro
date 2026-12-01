@@ -11,6 +11,7 @@ import duplicates from "../../assets/images/bytewise/duplicates.png";
 import cleanup from "../../assets/images/bytewise/cleanup.png";
 import vms from "../../assets/images/bytewise/vms.png";
 import simulators from "../../assets/images/bytewise/simulators.png";
+import city from "../../assets/images/bytewise/city.png";
 
 const title = "ByteWise — see what’s filling your Mac";
 const description =
@@ -21,6 +22,7 @@ const appStoreURL = import.meta.env.PUBLIC_BYTEWISE_APP_STORE_URL;
 
 // Images live in src/assets/images/bytewise/. Captured from a demo folder, not real files.
 const screenshots = [
+	{ src: city, caption: "3D City: your folder as a skyline. The tallest buildings are your biggest files; orbit and zoom to explore." },
 	{ src: radial, caption: "Radial map: the same data as rings, one level per ring." },
 	{ src: kinds, caption: "Kinds: which kinds of files take the most space, and the biggest of each." },
 	{ src: age, caption: "Age: what you haven’t opened or changed in months or years, biggest first." },
@@ -37,9 +39,9 @@ const features = [
 		what: "ByteWise reads folders in parallel, one batch of entries per system call, so a full home folder takes seconds rather than minutes.",
 	},
 	{
-		name: "Treemap and radial map",
-		subtitle: "Where the space is",
-		what: "Every folder and file drawn to scale. The bigger something is, the brighter it is. Double-click to go straight to any folder; Back, Forward, and the breadcrumb take you home.",
+		name: "Treemap, radial, and 3D",
+		subtitle: "Where the space is, in 2D or 3D",
+		what: "Every folder and file drawn to scale, as a treemap, a radial map, or a 3D city you can orbit. The bigger something is, the brighter it is. Double-click to go straight to any folder; Back, Forward, and the breadcrumb take you home.",
 	},
 	{
 		name: "Kinds",
@@ -65,6 +67,11 @@ const features = [
 		name: "Mac-aware",
 		subtitle: "The things folder tools miss",
 		what: "Your disk’s APFS volumes, local Time Machine snapshots, and purgeable space. Docker, OrbStack, and VM disks at the space they really use, not the size Finder shows. Xcode simulators grouped by OS version, with the ones that can no longer run listed first. Apps by size and when you last opened them.",
+	},
+	{
+		name: "Live",
+		subtitle: "Stays current as files change",
+		what: "ByteWise listens to macOS’s file-system events and re-reads only the folders that change, so totals, the map, and Live Changes stay up to date without rescanning.",
 	},
 	{
 		name: "Safe cleanup",
