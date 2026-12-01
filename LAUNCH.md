@@ -94,7 +94,8 @@ real files appear; they also meet the Mac App Store screenshot size.
 - [x] Overview, support FAQ, and privacy policy written
 - [x] Icon, OG image, portfolio card, screenshots installed
 - [x] App Store CTA gated behind `PUBLIC_BYTEWISE_APP_STORE_URL`
-- [ ] Mac App Store build is sandboxed (see note below) and the copy re-checked against it
+- [x] Mac App Store build is sandboxed (`bundle-appstore.sh`)
+- [ ] Support/privacy copy re-checked against the sandboxed build
 - [ ] App Store listing exists; `PUBLIC_BYTEWISE_APP_STORE_URL` / `_ID` set in the build
 
 ## App Store Connect
@@ -105,12 +106,12 @@ real files appear; they also meet the Mac App Store screenshot size.
 - **Privacy label:** Data Not Collected (no network access, no analytics).
 - **Category:** Utilities.
 
-## Sandbox note
+## Sandbox build
 
-Mac App Store apps must be sandboxed. A sandboxed ByteWise can only scan folders the user
-picks (Open panel / security-scoped bookmarks), so "Macintosh HD" and "Home" need to go
-through a folder picker, and the Full Disk Access wording on the support and privacy pages
-should be checked against the sandboxed build before submission.
+Done: `mac-disk-analyser/scripts/bundle-appstore.sh` builds the sandboxed variant; see
+`mac-disk-analyser/APPSTORE.md` for what differs and how to sign and submit. Before
+submission, re-read the support and privacy pages against that build (folder permission
+is asked once per folder; no Full Disk Access needed).
 
 ## Verification
 
