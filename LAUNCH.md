@@ -54,7 +54,8 @@ bun run build
 bun run preview
 ```
 
-- [ ] `/alphareversi/`, `/alphareversi/support/`, `/alphareversi/privacy/`, and `/404` load
+- [ ] `/alphareversi/`, `/alphareversi/story/`, `/alphareversi/support/`, `/alphareversi/privacy/`, and `/404` load
+- [ ] The overview's "How it learned" paragraph says human games first, then self-play, and links to the story
 - [ ] 375px and 1280px: no horizontal overflow; FAQ groups and privacy table read cleanly
 - [ ] Links: support/privacy cross-links, mailto, Apple privacy, Game Center privacy
 - [ ] `grep -rn "seven levels\|0/33\|1 of 33" src/pages/alphareversi src/data`

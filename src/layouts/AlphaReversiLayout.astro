@@ -9,9 +9,10 @@ interface Props {
 	title: string;
 	description: string;
 	jsonLd?: Record<string, unknown>;
+	ogType?: "website" | "article";
 }
 
-const { title, description, jsonLd } = Astro.props;
+const { title, description, jsonLd, ogType = "website" } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://dinsor.org").href;
 const active = Astro.url.pathname.replace(/\/$/, "");
@@ -24,6 +25,7 @@ const appStoreID = import.meta.env.PUBLIC_APP_STORE_ID;
 
 const links = [
 	{ href: "/alphareversi/", label: "Overview" },
+	{ href: "/alphareversi/story/", label: "Story" },
 	{ href: "/alphareversi/support/", label: "Support" },
 	{ href: "/alphareversi/privacy/", label: "Privacy" },
 ];
@@ -40,7 +42,7 @@ const links = [
 		<meta name="description" content={description} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:type" content="website" />
+		<meta property="og:type" content={ogType} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:alt" content="AlphaReversi — Othello for iPhone and iPad" />
@@ -73,6 +75,7 @@ const links = [
 			<div class="foot">
 				<div class="colophon">
 					<div class="links">
+						<a href="/alphareversi/story/">Story</a> &middot;
 						<a href="/alphareversi/support/">Support</a> &middot;
 						<a href="/alphareversi/privacy/">Privacy</a> &middot;
 						<a href="mailto:support@dinsor.org">support@dinsor.org</a>
