@@ -9,10 +9,12 @@ import kinds from "../../assets/images/bytewise/kinds.png";
 import age from "../../assets/images/bytewise/age.png";
 import duplicates from "../../assets/images/bytewise/duplicates.png";
 import cleanup from "../../assets/images/bytewise/cleanup.png";
+import vms from "../../assets/images/bytewise/vms.png";
+import simulators from "../../assets/images/bytewise/simulators.png";
 
 const title = "ByteWise — see what’s filling your Mac";
 const description =
-	"A fast, native disk space analyser for macOS. Find what’s big, what’s old, what’s duplicated, and what your tools can rebuild, then move it to the Trash. Nothing leaves your Mac.";
+	"Fast, private, and free forever: a native disk space analyser for macOS. Find what’s big, what’s old, what’s duplicated, and what your tools can rebuild, then move it to the Trash. Nothing leaves your Mac.";
 
 // Set at launch so the page never links to a missing App Store listing.
 const appStoreURL = import.meta.env.PUBLIC_BYTEWISE_APP_STORE_URL;
@@ -24,6 +26,8 @@ const screenshots = [
 	{ src: age, caption: "Age: what you haven’t opened or changed in months or years, biggest first." },
 	{ src: duplicates, caption: "Duplicates: identical files and folders, with the oldest copy kept by default." },
 	{ src: cleanup, caption: "Insights: build folders, caches, and old downloads that are safe to clear." },
+	{ src: vms, caption: "VMs & Containers: Docker, OrbStack, and VM disks at the space they really use, not what Finder shows." },
+	{ src: simulators, caption: "Simulators: grouped by OS version, with ones that can no longer run listed first." },
 ];
 
 const features = [
@@ -58,6 +62,11 @@ const features = [
 		what: "Build and dependency folders are measured but kept closed, so they don’t swamp the view. Open one with a click when you want to look inside.",
 	},
 	{
+		name: "Mac-aware",
+		subtitle: "The things folder tools miss",
+		what: "Your disk’s APFS volumes, local Time Machine snapshots, and purgeable space. Docker, OrbStack, and VM disks at the space they really use, not the size Finder shows. Xcode simulators grouped by OS version, with the ones that can no longer run listed first. Apps by size and when you last opened them.",
+	},
+	{
 		name: "Safe cleanup",
 		subtitle: "Always the Trash",
 		what: "ByteWise never deletes anything. Items go to the Trash after you confirm, so you can put them back until you empty it.",
@@ -77,6 +86,11 @@ const jsonLd = {
 	operatingSystem: "macOS 15 or later",
 	applicationCategory: "UtilitiesApplication",
 	description,
+	offers: {
+		"@type": "Offer",
+		price: "0",
+		priceCurrency: "USD",
+	},
 	url: "https://dinsor.org/bytewise/",
 	publisher: {
 		"@type": "Person",
@@ -94,12 +108,13 @@ const jsonLd = {
 			<h1>ByteWise</h1>
 			<p class="lede">
 				<strong>See what’s filling your Mac. Clean it up safely.</strong><br />
-				A fast, native disk space analyser for macOS.
+				Fast, private, and free forever.
 			</p>
 			<div class="row app-hero-tags">
+				<span class="tag">Fast</span>
+				<span class="tag">Private</span>
+				<span class="tag">Free forever</span>
 				<span class="tag quiet">macOS 15+</span>
-				<span class="tag quiet">Native Swift</span>
-				<span class="tag quiet">No tracking</span>
 				<span class="tag quiet">Trash, never delete</span>
 			</div>
 			{appStoreURL && <div class="app-hero-actions"><AppStoreLink url={appStoreURL} label="Download on the Mac App Store" /></div>}
@@ -115,6 +130,37 @@ const jsonLd = {
 		format="webp"
 		loading="eager"
 	/>
+
+	<section class="app-section" aria-labelledby="promise-title">
+		<h2 id="promise-title" class="sr-only">Fast, private, and free forever</h2>
+		<div class="app-pillars">
+			<div class="app-pillar">
+				<h3>Fast</h3>
+				<p>
+					Millions of files in seconds. ByteWise reads folders on every core at
+					once, one batch of entries per system call. On our test Mac it measured a
+					2.4-million-file home folder in 15 seconds; <code>du</code> took over two
+					minutes for the same answer.
+				</p>
+			</div>
+			<div class="app-pillar">
+				<h3>Private</h3>
+				<p>
+					Nothing leaves your Mac. No account, no analytics, no network access at
+					all. Scan results live in memory and vanish when you quit. It even
+					avoids triggering a stream of macOS permission prompts.
+				</p>
+			</div>
+			<div class="app-pillar">
+				<h3>Free forever</h3>
+				<p>
+					No price, no trial, no subscription, no in-app purchases, no ads, and no
+					“Pro” version holding back the good parts. Every feature is in the free
+					app, and it stays that way.
+				</p>
+			</div>
+		</div>
+	</section>
 
 	<section class="app-section" aria-labelledby="questions-title">
 		<div class="notice app-strength">

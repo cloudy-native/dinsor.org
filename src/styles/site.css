@@ -491,6 +491,29 @@
   .app-shots.wide img, .app-shots.wide figure img { width: 300px; }
 }
 
+.app-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+.app-pillar {
+  padding: var(--space-24);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.app-pillar h3 { margin-bottom: var(--space-8); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .app-pillars { grid-template-columns: 1fr; }
+}
+
 /* AlphaReversi build log */
 .story-head { margin-bottom: 0; }
 .story-head h1 { text-wrap: balance; }

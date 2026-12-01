@@ -13,6 +13,10 @@ const groups = [
 				a: "A Mac running macOS 15 Sequoia or later.",
 			},
 			{
+				q: "Is ByteWise really free?",
+				a: "Yes, and it will stay free. There’s no trial, subscription, in-app purchase, ads, or paid “Pro” version. Every feature is in the app you download.",
+			},
+			{
 				q: "What should I scan?",
 				a: "Home is a good start: it’s where most of your own files, app data, and developer folders live. Macintosh HD scans the whole startup disk. Choose Folder scans anything else, including an external drive.",
 			},
@@ -65,6 +69,31 @@ const groups = [
 			{
 				q: "Is it safe to remove app caches?",
 				a: "Apps rebuild their caches when they need them, so it’s generally safe. Quit the app first, and expect it to be a little slower the first time it runs afterwards.",
+			},
+		],
+	},
+	{
+		title: "This Mac",
+		items: [
+			{
+				q: "Why does Docker’s disk look smaller in ByteWise than in Finder?",
+				a: "Docker, OrbStack, and virtual machine disks are sparse files. Finder shows the size they’re allowed to grow to, such as 64 GB, but only the parts that have been written take space. ByteWise shows the space they really use, and lists Finder’s figure alongside.",
+			},
+			{
+				q: "How do I shrink Docker or OrbStack?",
+				a: "Run docker system prune -a in Terminal to remove unused images, containers, and build cache. VMs & Containers in ByteWise lists each tool with the command or setting that frees its space.",
+			},
+			{
+				q: "Which simulators can I remove?",
+				a: "Simulators lists every Xcode simulator grouped by OS version. Ones for an OS version that’s no longer installed can’t run, so they’re listed first and Select Unavailable picks them all. Quit Simulator and Xcode first; removed simulators go to the Trash and Xcode forgets them when it restarts.",
+			},
+			{
+				q: "What is purgeable space?",
+				a: "Space macOS can reclaim by itself when you need it: local Time Machine snapshots, caches, and iCloud files that can be downloaded again. It counts as used until macOS frees it. Storage in ByteWise shows how much there is.",
+			},
+			{
+				q: "Why doesn’t a scan of Macintosh HD add up to the space used?",
+				a: "Some space is in places no folder scan can reach: local Time Machine snapshots, folders ByteWise skips for privacy, and system files no app can read. Storage shows how big that gap is.",
 			},
 		],
 	},
