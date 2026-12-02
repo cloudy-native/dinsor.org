@@ -102,7 +102,7 @@ const groups = [
 		items: [
 			{
 				q: "How does ByteWise know two files are identical?",
-				a: "It groups files by size, compares a hash of the start and end of each, then confirms matches with a full SHA-256 hash of the whole file. Folders count as duplicates when their names and sizes match all the way down and their largest files have identical contents.",
+				a: "It groups files by size, compares a hash of the start and end of each, then confirms matches with a full SHA-256 hash of the whole file. Folders count as duplicates when every file and folder name matches all the way down and every file has the same SHA-256 checksum as its counterpart. Build folders shown as one item, such as .git or node_modules, are compared by size and file count.",
 			},
 			{
 				q: "Why aren’t some copies counted as waste?",
