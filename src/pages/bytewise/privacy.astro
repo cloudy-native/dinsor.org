@@ -16,7 +16,7 @@ const description =
 				internet. This policy explains what the app reads on your Mac and the one way
 				information can reach us: email you choose to send.
 			</p>
-			<p class="caption">Effective 1 December 2026. Last updated 1 December 2026.</p>
+			<p class="caption">Effective 1 December 2026. Last updated 6 December 2026.</p>
 
 			<section id="who">
 				<h2>Who we are</h2>
@@ -33,6 +33,7 @@ const description =
 					<li>There is no ByteWise account, and the app makes no network connections.</li>
 					<li>We do not use analytics or advertising SDKs, and we do not track you across apps or websites.</li>
 					<li>Scan results stay in memory on your Mac and are discarded when you quit.</li>
+					<li>The only things ByteWise saves are its own settings, on your Mac.</li>
 					<li>ByteWise never deletes files. Anything you remove goes to the Trash.</li>
 					<li>We only see what you email us.</li>
 				</ul>
@@ -66,7 +67,7 @@ const description =
 								<td>To show how full the disk is</td>
 							</tr>
 							<tr>
-								<td>APFS volume sizes, local Time Machine snapshot dates, and Xcode simulator and runtime lists, using macOS’s own <code>diskutil</code>, <code>tmutil</code>, and <code>simctl</code> tools</td>
+								<td>APFS volume sizes, local Time Machine snapshot dates, and Xcode simulator and runtime lists, using macOS’s own <code>diskutil</code> and <code>simctl</code> tools</td>
 								<td>When you open Storage or Simulators</td>
 								<td>To show space a folder scan can’t see and which simulators can go</td>
 							</tr>
@@ -74,6 +75,11 @@ const description =
 								<td>Apps’ sizes and last-opened dates from Spotlight</td>
 								<td>When you open Applications</td>
 								<td>To show which apps are large or unused</td>
+							</tr>
+							<tr>
+								<td>Names of running processes whose working folder is inside a developer folder, using macOS’s <code>lsof</code> tool</td>
+								<td>When you move developer temp folders to the Trash</td>
+								<td>To warn you if a build or dev server is still using the folder</td>
 							</tr>
 						</tbody>
 					</table>
@@ -83,6 +89,33 @@ const description =
 					history of your files, or send any of it anywhere. When the duplicate finder
 					reads a file, ByteWise restores the file’s “last opened” date so the scan
 					doesn’t change what Age shows.
+				</p>
+			</section>
+
+			<section id="stored">
+				<h2>What ByteWise saves on your Mac</h2>
+				<p>
+					ByteWise keeps a few settings in its own preferences on your Mac, so they
+					are there next time you open it:
+				</p>
+				<ul>
+					<li>Folders you excluded from scans.</li>
+					<li>The order of the list’s columns.</li>
+					<li>In the Mac App Store version, bookmarks for the folders and disks you
+						gave it access to, so it doesn’t ask again.</li>
+				</ul>
+				<p>
+					These never leave your Mac. You can clear exclusions and folder access in
+					ByteWise › Settings, and deleting the app removes them all.
+				</p>
+			</section>
+
+			<section id="network">
+				<h2>Network</h2>
+				<p>
+					ByteWise makes no network connections. The Support and Privacy links in
+					Help open these pages in your web browser, under that browser’s own privacy
+					terms.
 				</p>
 			</section>
 

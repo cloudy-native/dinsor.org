@@ -91,6 +91,7 @@ const jsonLd = {
 	"@type": "SoftwareApplication",
 	name: "ByteWise",
 	operatingSystem: "macOS 15 or later",
+	processorRequirements: "Apple Silicon (arm64)",
 	applicationCategory: "UtilitiesApplication",
 	description,
 	offers: {
@@ -122,6 +123,7 @@ const jsonLd = {
 				<span class="tag">Private</span>
 				<span class="tag">Free forever</span>
 				<span class="tag quiet">macOS 15+</span>
+				<span class="tag quiet">Apple Silicon</span>
 				<span class="tag quiet">Trash, never delete</span>
 			</div>
 			{appStoreURL && <div class="app-hero-actions"><AppStoreLink url={appStoreURL} label="Download on the Mac App Store" /></div>}
