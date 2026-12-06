@@ -95,7 +95,7 @@ real files appear; they also meet the Mac App Store screenshot size.
 - [x] Icon, OG image, portfolio card, screenshots installed
 - [x] App Store CTA gated behind `PUBLIC_BYTEWISE_APP_STORE_URL`
 - [x] Mac App Store build is sandboxed (`bundle-appstore.sh`)
-- [ ] Support/privacy copy re-checked against the sandboxed build
+- [x] Support/privacy copy re-checked against the sandboxed build (2026-12-06)
 - [ ] App Store listing exists; `PUBLIC_BYTEWISE_APP_STORE_URL` / `_ID` set in the build
 
 ## App Store Connect

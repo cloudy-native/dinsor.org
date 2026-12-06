@@ -67,7 +67,7 @@ const description =
 								<td>To show how full the disk is</td>
 							</tr>
 							<tr>
-								<td>APFS volume sizes, local Time Machine snapshot dates, and Xcode simulator and runtime lists, using macOS’s own <code>diskutil</code> and <code>simctl</code> tools</td>
+								<td>APFS volume sizes, using macOS’s own <code>diskutil</code> tool, and the Xcode simulators in the simulator folder you allow</td>
 								<td>When you open Storage or Simulators</td>
 								<td>To show space a folder scan can’t see and which simulators can go</td>
 							</tr>
@@ -122,17 +122,16 @@ const description =
 			<section id="permissions">
 				<h2>Permissions</h2>
 				<p>
-					macOS protects some folders, such as Desktop, Documents, Downloads, Mail,
-					Photos, and other apps’ data. ByteWise skips them unless you give it Full
-					Disk Access in System Settings › Privacy & Security, and it never scans iCloud
-					Drive or other cloud storage. Full Disk Access lets ByteWise measure those
-					folders; it doesn’t change anything else in this policy. You can turn it off
-					at any time.
+					ByteWise from the Mac App Store is sandboxed: it reads only the folders and
+					disks you choose in a standard Open panel, and remembers that choice so it
+					doesn’t ask again. You can remove any of them in ByteWise › Settings.
 				</p>
 				<p>
-					The Mac App Store version is sandboxed: it reads only the folders and disks
-					you choose in a standard Open panel, and remembers that choice so it doesn’t
-					ask again. You can remove any of them in ByteWise › Settings.
+					macOS protects some folders, such as Desktop, Documents, Downloads, Mail, and
+					other apps’ data. ByteWise skips them so you don’t get a string of permission
+					prompts. To measure one, click Scan Anyway and allow that folder. ByteWise
+					always skips the Photos, Music, and TV libraries, and it never scans iCloud
+					Drive or other cloud storage.
 				</p>
 			</section>
 
@@ -191,7 +190,7 @@ const description =
 				<h2>Your choices</h2>
 				<ul>
 					<li>Choose which disks and folders to scan.</li>
-					<li>Grant or remove Full Disk Access in System Settings.</li>
+					<li>Remove a folder’s access in ByteWise › Settings.</li>
 					<li>Restore anything ByteWise moved to the Trash, until you empty it.</li>
 					<li>Ask us to delete support email.</li>
 				</ul>

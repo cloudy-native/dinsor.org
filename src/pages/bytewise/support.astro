@@ -38,12 +38,12 @@ const groups = [
 		title: "Permissions",
 		items: [
 			{
-				q: "Why are some folders marked “Not scanned”?",
-				a: "macOS asks before any app opens protected folders such as Desktop, Documents, Downloads, Mail, Photos, and other apps’ data. To avoid a string of permission prompts, ByteWise skips those folders unless it has Full Disk Access. It also never scans iCloud Drive or other cloud storage, and doesn’t open other drives or network shares inside the folder you scan.",
+				q: "Why does ByteWise ask me to choose a folder?",
+				a: "ByteWise from the Mac App Store can only read the folders and disks you choose. The first time you scan one, ByteWise shows an Open panel: select the folder or disk and click Allow. It remembers your choice, so you’re only asked once. To take permission back, open ByteWise › Settings and click Remove.",
 			},
 			{
-				q: "How do I give ByteWise Full Disk Access?",
-				a: "Open System Settings › Privacy & Security › Full Disk Access, turn on ByteWise, then rescan. The sidebar has a button that opens the right page. You can turn it off again at any time.",
+				q: "Why are some folders marked “Not scanned”?",
+				a: "macOS asks before any app opens protected folders such as Desktop, Documents, Downloads, Mail, and other apps’ data. To avoid a string of permission prompts, ByteWise skips them. To measure one, click Scan Anyway and allow that folder. ByteWise always skips the Photos, Music, and TV libraries, which have their own permissions, never scans iCloud Drive or other cloud storage, and doesn’t open other drives or network shares inside the folder you scan.",
 			},
 			{
 				q: "Does ByteWise read my files?",
@@ -93,7 +93,7 @@ const groups = [
 			},
 			{
 				q: "Why doesn’t a scan of Macintosh HD add up to the space used?",
-				a: "Some space is in places no folder scan can reach: local Time Machine snapshots, folders ByteWise skips for privacy, and system files no app can read. Storage shows how big that gap is.",
+				a: "Some space is in places no folder scan can reach: local Time Machine snapshots, folders ByteWise skips for privacy, and system files no app can read. Storage shows how big that gap is. The Mac App Store version can’t list the dates of individual Time Machine snapshots.",
 			},
 		],
 	},
