@@ -1,0 +1,524 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/AlphaReversiLayout.astro";
+import review from "../../assets/images/alphareversi/review.png";
+
+const headline = "How AlphaReversi was built";
+const title = `${headline} — an Othello engine that taught itself`;
+const description =
+	"The build log behind AlphaReversi: 64-bit bitboards, Monte Carlo search, an exact endgame solver, and a neural network trained on 11,239 human games and then itself.";
+
+// Optional: set PUBLIC_EXPLAINER_URL when the video is published.
+const explainerURL = import.meta.env.PUBLIC_EXPLAINER_URL;
+
+const timeline = [
+	{
+		date: "2026-11-09",
+		label: "9 Nov",
+		text: "First commit. Rules, arena, search, network, solver.",
+	},
+	{
+		date: "2026-11-11",
+		label: "11 Nov",
+		text: "Generation 36. The self-play climb stalls.",
+	},
+	{
+		date: "2026-11-14",
+		label: "14 Nov",
+		text: "The iPhone app.",
+	},
+	{
+		date: "2026-11-15",
+		label: "15 Nov",
+		text: "Thirteen levels calibrated. First TestFlight build.",
+	},
+	{
+		date: "2026-11-16",
+		label: "16 Nov",
+		text: "Generation 25. Training paused.",
+	},
+	{
+		date: "2026-11-23",
+		label: "23 Nov",
+		text: "Current build.",
+	},
+];
+
+const failures = [
+	{
+		name: "Random rollouts instead of a network.",
+		text: "18% against a four-move search; sixteen times the visits did not help.",
+	},
+	{
+		name: "A bigger network.",
+		text: "15×192 was 137 Elo worse at equal time; the extra size cost more speed than it bought.",
+	},
+	{
+		name: "Stopping early.",
+		text: "About 120 Elo worse. The search still had value after the move looked settled.",
+	},
+	{
+		name: "An alpha-beta middle game.",
+		text: "45 Elo worse. The network's judgement beat the handoff.",
+	},
+	{
+		name: "An opening book.",
+		text: "No measurable gain; the live search already played those moves.",
+	},
+	{
+		name: "A KataGo-style ownership head.",
+		text: "2.6 Elo, inside the noise.",
+	},
+];
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Article",
+	headline,
+	description,
+	datePublished: "2026-11-23",
+	dateModified: "2026-11-23",
+	author: {
+		"@type": "Person",
+		name: "Stephen Harrison",
+		alternateName: "Dinsor",
+		url: "https://dinsor.org",
+	},
+	publisher: {
+		"@type": "Person",
+		name: "Stephen Harrison",
+		alternateName: "Dinsor",
+	},
+	mainEntityOfPage: {
+		"@type": "WebPage",
+		"@id": "https://dinsor.org/alphareversi/story/",
+	},
+	about: {
+		"@type": "SoftwareApplication",
+		name: "AlphaReversi",
+		applicationCategory: "GameApplication",
+	},
+};
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd} ogType="article">
+	<div class="docs">
+		<article class="docs-prose story">
+			<header class="story-head">
+				<p class="overline">Build log · November 2026</p>
+				<h1>How AlphaReversi was built</h1>
+				<p class="lede">Two weeks, two Macs, and a lot of games against itself.</p>
+				<p class="caption">By Stephen Harrison · 23 November 2026 · 10 min read</p>
+			</header>
+
+			<section id="question" aria-labelledby="question-title">
+				<h2 id="question-title">The question</h2>
+				<p>
+					Othello is a small game with a long memory. Sixty-four squares, a minute to
+					learn, and a habit of turning a winning position into a loss in three moves. I
+					wanted to know how strong an engine I could build at home, using the recipe
+					behind <a
+						href="https://www.deepmind.com/blog/alphazero-shedding-new-light-on-chess-shogi-and-go"
+						target="_blank"
+						rel="noopener noreferrer">AlphaZero</a
+					>: a neural network, a tree search, and games against itself.
+				</p>
+				<p>
+					The setup was two Macs. An M3 MacBook with 8 GB of memory for writing code and
+					running short experiments; an M4 Mac mini with 32 GB for the long training runs
+					and the big matches. The first commit is dated 9 November 2026. The first
+					TestFlight build landed six days later. The whole thing, from an empty
+					repository to the build on your phone, is about a fortnight of work and one
+					machine grinding in the corner.
+				</p>
+				<p>
+					The short version: with 1,600 visits a move, it beat Edax's level four 93.5% of
+					the time. Level eight was the wall: 40% at 1,600 visits, 62% only when it
+					searched four times longer. Against level twelve it won 11%. That was before
+					the endgame solver and the last round of inference work. The final engine is
+					stronger, but still behind Edax. This is the build log: the ideas that worked,
+					the ideas that didn't, and the measurements that decided between them.
+				</p>
+			</section>
+
+			<figure class="story-timeline-figure">
+				<ol class="story-timeline">
+					{
+						timeline.map((item) => (
+							<li>
+								<time datetime={item.date}>{item.label}</time>
+								<span>{item.text}</span>
+							</li>
+						))
+					}
+				</ol>
+				<figcaption>From the first commit to the current build.</figcaption>
+			</figure>
+
+			<section id="sixty-four-bits" aria-labelledby="bits-title">
+				<h2 id="bits-title">Sixty-four bits</h2>
+				<p>
+					Everything that has to be fast is written in Rust. The board is two 64-bit
+					integers: one bit per square for my discs, one for yours. Finding every legal
+					move is then a handful of shifts and masks. To grow a run of opponent discs in
+					one direction, the code shifts by one, two and four, masking after each step.
+					Three steps cover a run of up to seven squares; one more step lands on the
+					empty square where a move is legal. All eight directions use the same fill.
+				</p>
+
+				<figure class="story-code">
+					<pre><code>{`g |= p & sh::<S>(g, 1);
+p &= sh::<S>(p, 1);
+g |= p & sh::<S>(g, 2);
+p &= sh::<S>(p, 2);
+g |= p & sh::<S>(g, 4);`}</code></pre>
+					<figcaption>
+						The fill, in five lines: shift by one, two and four, masking after each
+						step. Three steps cover a run of up to seven squares.
+					</figcaption>
+				</figure>
+
+				<p>
+					The proof is perft: count every possible sequence of moves to a fixed depth and
+					compare the total with the published number. Depth ten is 24,571,284
+					positions, and the code walks them at about five hundred million positions a
+					second on one core. If the move generator is wrong, the count is wrong, and
+					every strength measurement after that is noise. This was the first thing I
+					trusted, because it was the first thing I could check.
+				</p>
+			</section>
+
+			<section id="fair-fight" aria-labelledby="fight-title">
+				<h2 id="fight-title">A fair fight</h2>
+				<p>
+					Results from one game, or ten, are mostly luck. So every match starts from XOT,
+					a published set of balanced openings eight moves deep, and each opening is
+					played twice with colours swapped. The arena counts pairs, logs every game, and
+					stops early once a statistical test called SPRT is confident about the result.
+					Elo turns the score into a rating difference: a hundred Elo apart is about 64%
+					for the stronger side; two hundred is about 76%.
+				</p>
+				<p>
+					The yardsticks are two open-source engines. <a
+						href="https://github.com/abulmo/edax-reversi"
+						target="_blank"
+						rel="noopener noreferrer">Edax</a
+					>, by Richard Delorme, has been the benchmark for years. <a
+						href="https://github.com/Nyanyan/Egaroucid"
+						target="_blank"
+						rel="noopener noreferrer">Egaroucid</a
+					>, by Takuto Yamana, is the strongest open-source engine today. Both are
+					GPL-licensed, so none of their code is copied: a script downloads and builds
+					them, and they run as separate processes talking over GTP, a plain-text
+					protocol borrowed from computer Go.
+				</p>
+				<p>
+					The first baselines were humbling. A greedy player, which always flips the most
+					discs, beats random play only 58.9% of the time. In Othello, taking discs now
+					usually leaves you fewer moves later. A small alpha-beta search that looks four
+					moves ahead beats greedy 99.1% of the time. Search, even a little, is worth more
+					than a simple rule.
+				</p>
+			</section>
+
+			<section id="search" aria-labelledby="search-title">
+				<h2 id="search-title">Search with no knowledge</h2>
+				<p>
+					Alpha-beta starts from minimax: assume both players choose their best move,
+					look a few moves ahead, score the positions at the end, and pass the scores back
+					up the tree. At my turns I take the highest score; at yours you take the lowest,
+					because your best move is my worst. Alpha-beta gets the same answer while
+					skipping work. As soon as one reply shows that a move is worse than an option I
+					already have, the rest of that move's replies cannot change the decision, so
+					they are never searched. With good move ordering it searches roughly the square
+					root of the positions minimax would, which is why Edax and Egaroucid are
+					alpha-beta engines.
+				</p>
+				<p>
+					Monte Carlo tree search takes a different route. It grows a tree one path at a
+					time, spending more effort on moves that look promising. Each trip from the root
+					to a new position is a visit. The first version judged a position by playing
+					random moves to the end, a rollout. That beat greedy 99.5% of the time. Against
+					the four-move alpha-beta player it won 18.4%. Four times the visits lifted that
+					to 25.4%, and sixteen times stayed at 25.2%. Random games are too noisy a judge.
+				</p>
+				<p>
+					The fix was a network that looks at a single position and says who is winning
+					and which moves look good. Inside the tree, PUCT balances two things: going back
+					to moves that have scored well, and trying moves the network likes but that have
+					few visits. The network supplies the prior, the search supplies the evidence,
+					and the visit count decides.
+				</p>
+			</section>
+
+			<section id="learning" aria-labelledby="learning-title">
+				<h2 id="learning-title">Learning from people</h2>
+				<p>
+					The first examples came from people. The French Othello Federation publishes
+					every tournament game in an archive called <a
+						href="https://ffothello.org/wthor/"
+						target="_blank"
+						rel="noopener noreferrer">WTHOR</a
+					>; the 2020–2025 slice holds 11,239 games. The network is small: six residual
+					blocks of 64 channels, about half a million weights. It sees the board as three
+					8×8 grids — my discs, yours, and the legal moves — and gives two answers. The
+					policy head scores the 65 possible moves (64 squares plus pass). The value head
+					estimates who is winning. Every position counts eight times over, because the
+					board can be rotated and mirrored without changing the game.
+				</p>
+				<p>
+					It trained for 20,000 steps. On games it never saw, its favourite move agreed
+					with the human move 48.1% of the time after 2,000 steps, and 55.9% at the end.
+					Then it was exported to ONNX, an open format Rust can run without Python, and
+					plugged into the search. PyTorch and Rust agreed to within one part in ten
+					thousand.
+				</p>
+				<p>
+					The difference was immediate. With no search at all, just the policy head's
+					first choice, it played the four-move alpha-beta player even. With 400 visits
+					it won 98.8% of those games, and swept Edax level 1, 200–0. At 1,600 visits it
+					beat level 4 93.5% of the time. Level 8 was the wall: 39.8% at 1,600 visits,
+					61.8% when it searched four times longer. Against level 12 it won 11.0%. The
+					network knew a lot about Othello; it did not know enough about the end.
+				</p>
+			</section>
+
+			<section id="endgame" aria-labelledby="endgame-title">
+				<h2 id="endgame-title">The last eighteen squares</h2>
+				<p>
+					I replayed the lost games and looked at the last moves. The network's judgement
+					is an educated guess, and near the end a guess is expensive: one move can flip
+					a whole edge. Edax does not guess there. With twenty or so empty squares left,
+					it solves the position exactly.
+				</p>
+				<p>So I built a solver. It is alpha-beta all the way to the last move, made fast with four tricks.</p>
+				<ul class="plain">
+					<li>
+						Try moves that leave the opponent the fewest replies, so good moves are
+						found early and the rest can be skipped.
+					</li>
+					<li>Remember positions already solved in a transposition table.</li>
+					<li>
+						Near the end, play into regions with an odd number of empty squares first,
+						an Othello idea called parity.
+					</li>
+					<li>
+						Stop early once enough discs are stable — meaning they can never be flipped
+						again — that the result cannot change.
+					</li>
+				</ul>
+				<p>
+					It is tested on the FFO endgame problems, a classic set of positions with known
+					exact scores. When eighteen squares or fewer are empty, the search hands the
+					position to the solver and plays perfectly. Same network, same 1,600 visits,
+					solver on against solver off: the version with the solver scored 70%, about 147
+					Elo stronger. Against level 8 it went from 40% to 50%. Against level 12 it
+					nearly doubled, from 11% to 21%. The solved scores also feed back into training
+					as exact answers for late positions, instead of guesses.
+				</p>
+			</section>
+
+			<section id="teaching-itself" aria-labelledby="selfplay-title">
+				<h2 id="selfplay-title">Teaching itself</h2>
+				<p>
+					The last piece is the one in the name. AlphaZero learned only from games
+					against itself. Until then, everything the network knew came from people. The
+					self-play loop replaces them, in rounds called generations. Each generation,
+					the current best network plays 8,000 games against itself. A quarter of its
+					moves get a full 400-visit search, and the search's choices become the new
+					training targets, because a search guided by the network plays better than the
+					network alone. Every position with fourteen or fewer empty squares gets its
+					exact score from the solver. A new network trains on the newest half-million
+					positions, then has to beat the current best in a match before it is promoted.
+				</p>
+				<p>
+					The first self-play run used the 6×64 network. The larger 10×128 network, about
+					three million weights, ran on the Mac mini. To compare every version fairly, all
+					the match results go into one rating list, with Edax level 12 set to zero.
+					Generation 1 sat at minus 268, winning about one game in six. Generation 15
+					reached minus 150, generation 29 minus 118, generation 36 minus 115. Then it
+					stalled. Later generations kept beating their predecessors — the gate was finding
+					fifteen or thirty Elo each time — but the ladder against Edax barely moved. It
+					was getting better at beating itself, not at beating Edax. Egaroucid level 12
+					sits at plus 62.
+				</p>
+				<p>
+					A final run borrowed three ideas from KataGo: force some visits to moves the
+					search might skip, mix the game result with the search's own estimate as the
+					value target, and label the last twenty empties exactly. It reached minus 102 by
+					generation 19. Generation 25 is the strongest net, but within a few Elo. The
+					training had plateaued at this scale.
+				</p>
+			</section>
+
+			<section id="equal-time" aria-labelledby="equal-title">
+				<h2 id="equal-title">At equal time</h2>
+				<p>
+					A program that is allowed to think longer will always look better, so every
+					change after that had to win at equal time: same clock, same hardware, same
+					openings. The last real gains came from making the engine use the Mac's Neural
+					Engine properly. It was waiting on the network about 70% of the time. Bigger
+					batches and two batches in flight were worth about 80 to 95 Elo; two pooled
+					network sessions took the total to about 105 at one second a move. Tuning the
+					search's numbers automatically, with a method called SPSA, was worth 61. Letting
+					it think longer when its most-visited move and its best-scoring move disagreed
+					was worth 43. The solver got 2.8× faster on the FFO set.
+				</p>
+				<p>Some ideas lost.</p>
+				<ul class="plain story-failures">
+					{
+						failures.map((failure) => (
+							<li>
+								<strong>{failure.name}</strong> {failure.text}
+							</li>
+						))
+					}
+				</ul>
+
+				<div class="table-wrap">
+					<table class="table story-table">
+						<caption>
+							Generation 25, one second a move, XOT openings, 400 games, one game at a
+							time.
+						</caption>
+						<thead>
+							<tr>
+								<th scope="col">Opponent</th>
+								<th scope="col" class="num">Result</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Edax, 1 s/move</td>
+								<td class="num">−74 Elo</td>
+							</tr>
+							<tr>
+								<td>Egaroucid level 12</td>
+								<td class="num">+174 Elo</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="caption">
+					With four games sharing the network: −105 and +68. Negative means behind. The
+					95% intervals were about ±30 Elo.
+				</p>
+				<p>
+					It is still behind Edax. It is ahead of Egaroucid's level-12 setting at equal
+					time. Both statements matter.
+				</p>
+			</section>
+
+			<section id="numbers" aria-labelledby="numbers-title">
+				<h2 id="numbers-title">By the numbers</h2>
+				<div class="metrics story-metrics">
+					<div>
+						<p class="metric">11,239</p>
+						<p class="caption">human games to start</p>
+					</div>
+					<div>
+						<p class="metric">36</p>
+						<p class="caption">generations on the main run</p>
+					</div>
+					<div>
+						<p class="metric">+147</p>
+						<p class="caption">Elo from the solver</p>
+					</div>
+					<div>
+						<p class="metric">13</p>
+						<p class="caption">levels in the app</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="pocket" aria-labelledby="pocket-title">
+				<h2 id="pocket-title">Into your pocket</h2>
+				<p>
+					The engine was built on a Mac, but the point was to put it in a pocket. The same
+					Rust crates compile for the iPhone. A crate called <code>engine-ffi</code>
+					wraps the game core and the search; UniFFI writes the Swift bridge; the
+					interface is SwiftUI. The interesting call goes the other way: the search runs
+					in Rust, asks Swift to evaluate a batch of positions, and Swift runs the network
+					on Core ML, Apple's framework for running models on the device. The phone's GPU
+					turned out to be about five times faster than its Neural Engine for this
+					particular network, so the app uses the GPU, and pads every batch to sixteen
+					positions to avoid a shape change on every call. An 800-visit search takes
+					about 94 milliseconds. A 20-empty position is solved in a quarter of a second
+					at worst. The network is about 6 MB; the app is under 7 MB.
+				</p>
+				<p>
+					The app has thirteen levels, from Starter to Max, rated 220 to 3,120 on its own
+					scale. The weak levels are not a different, dumber engine: they sample the same
+					network with higher temperature, which makes the moves more random. The middle
+					levels add a little search. The top levels search hard and solve the endgame
+					exactly. Max gets up to two seconds a move. Your own rating starts at 1,200 and
+					moves after every finished game against the computer. After a game, Review uses
+					the same engine to score every move, label the mistakes and let you try the
+					position again.
+				</p>
+
+				<figure class="story-figure">
+					<Image
+						src={review}
+						alt="Review screen showing the win-chance graph, move labels and the engine's best move"
+						width={230}
+						widths={[230, 460]}
+						sizes="230px"
+						format="webp"
+						loading="lazy"
+					/>
+					<figcaption>
+						Review shows the win-chance graph, the mistakes it found and Try again.
+					</figcaption>
+				</figure>
+
+				<p>
+					The app is free, with no ads and no tracking. There is no server of our own, no
+					account, and no analytics. The engine runs on the device, so games against the
+					computer work offline.
+				</p>
+				<p>
+					None of this makes it the best Othello program. Edax is still stronger, and the
+					people who have spent decades on this game know things a fortnight of work does
+					not. But the benchmark was never the point. The point was to find out how far
+					the recipe goes on a desk, and then to turn the answer into something a person
+					can sit down and play. That part is in your pocket.
+				</p>
+			</section>
+
+			{
+				explainerURL && (
+					<section id="watch" aria-labelledby="watch-title">
+						<h2 id="watch-title">Watch the explainer</h2>
+						<p>
+							The 18-minute video follows the same story, with the code, the board and
+							the games. It ends at generation 36; the numbers here are from generation
+							25, after the last inference work.{" "}
+							<a href={explainerURL} target="_blank" rel="noopener noreferrer">
+								Watch on YouTube
+							</a>
+							.
+						</p>
+					</section>
+				)
+			}
+
+			<p class="caption story-note">
+				Engine results are from matches on XOT openings, each played twice with colours
+				swapped, at the stated time control. The app's level ratings are on the app's own
+				calibration scale.
+			</p>
+
+			<nav class="pager" aria-label="Pager">
+				<a href="/alphareversi/">
+					<span class="label">Back to</span>
+					AlphaReversi
+				</a>
+				<a class="next" href="/alphareversi/support/">
+					<span class="label">Next</span>
+					Support
+				</a>
+			</nav>
+		</article>
+	</div>
+</Layout>

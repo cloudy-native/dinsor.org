@@ -229,7 +229,10 @@
 
 /* About and Technology pages */
 .docs-prose { max-width: var(--layout-measure); }
-.docs-prose .lede { margin-top: var(--space-16); }
+.docs-prose .lede {
+  margin-top: var(--space-24);
+  margin-bottom: var(--space-48);
+}
 .docs-prose section + section { margin-top: var(--space-48); }
 .docs-prose h2 { margin-bottom: var(--space-16); }
 .docs-prose p + p { margin-top: var(--space-16); }
@@ -422,3 +425,190 @@
 @media (max-width: 479px) {
   .demo-grid { grid-template-columns: 1fr; }
 }
+
+/* AlphaReversi app pages */
+.app-hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+}
+.app-hero > div { min-width: 0; }
+.app-hero .app-icon {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 22%;
+}
+.app-hero .lede { margin-top: var(--space-8); }
+.app-section { margin-top: var(--space-64); }
+.app-section h2 { margin-bottom: var(--space-24); }
+.app-shots {
+  display: flex;
+  gap: var(--space-16);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-8);
+}
+.app-shots img {
+  flex: none;
+  width: 200px;
+  height: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  scroll-snap-align: start;
+}
+.docs-prose > section:first-of-type { margin-top: var(--space-48); }
+.app-hero-tags { margin-top: var(--space-16); }
+.app-hero-actions { margin-top: var(--space-24); }
+.app-strength { max-width: 58ch; }
+.app-strength h2 { margin-bottom: var(--space-12); }
+.app-copy { max-width: 58ch; }
+.app-cta { display: flex; }
+.app-store-link { max-width: 320px; }
+.faq-group + .faq-group { margin-top: var(--space-32); }
+.faq-group h3 { margin-bottom: var(--space-16); }
+.table-wrap { overflow-x: auto; }
+
+@media (max-width: 560px) {
+  .app-hero { flex-direction: column; align-items: flex-start; }
+}
+
+/* Mac app pages: landscape screenshots */
+.app-hero-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-48);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+}
+.app-shots figure { flex: none; margin: 0; scroll-snap-align: start; }
+.app-shots figcaption { margin-top: var(--space-8); max-width: 480px; }
+.app-shots.wide figure img { width: 480px; }
+
+@media (max-width: 560px) {
+  .app-shots.wide img, .app-shots.wide figure img { width: 300px; }
+}
+
+.app-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-24);
+}
+.app-pillar {
+  padding: var(--space-24);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.app-pillar h3 { margin-bottom: var(--space-8); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .app-pillars { grid-template-columns: 1fr; }
+}
+
+/* AlphaReversi build log */
+.story-head { margin-bottom: 0; }
+.story-head h1 { text-wrap: balance; }
+.story-head .lede { margin-top: var(--space-16); margin-bottom: var(--space-16); }
+.story-head .caption { margin-top: 0; }
+
+.story-timeline-figure { margin: var(--space-32) 0 var(--space-48); }
+.story-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.story-timeline li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-16);
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--line);
+}
+.story-timeline time {
+  min-width: var(--space-64);
+  font-family: var(--mono);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  color: var(--accent);
+}
+.story-timeline span { color: var(--ink-soft); }
+.story-timeline-figure figcaption {
+  margin-top: var(--space-8);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  color: var(--olive);
+}
+
+.story-code { margin: var(--space-24) 0; }
+.story-code pre {
+  margin: 0;
+  padding: var(--space-16);
+  overflow-x: auto;
+  background: var(--surface);
+  border-radius: var(--radius-control);
+}
+.story-code code {
+  padding: 0;
+  background: none;
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+.story-code figcaption {
+  margin-top: var(--space-8);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  color: var(--olive);
+}
+
+.story-figure { margin: var(--space-32) 0; }
+.story-figure img {
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+}
+.story-figure figcaption {
+  margin-top: var(--space-8);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  color: var(--olive);
+}
+
+.story-failures { margin: var(--space-16) 0 var(--space-32); }
+.story-failures li { color: var(--ink-soft); }
+.story-failures strong { color: var(--ink); font-weight: 500; }
+
+.story p code { white-space: nowrap; }
+
+.story-table { margin: var(--space-24) 0 var(--space-8); }
+.story-table caption {
+  margin-bottom: var(--space-12);
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  color: var(--olive);
+  text-align: left;
+}
+
+.story-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-24);
+  margin-top: var(--space-24);
+}
+.story-metrics .caption { margin-top: var(--space-4); }
+
+.story-note { margin-top: var(--space-32); }
+
+.app-copy + .app-copy { margin-top: var(--space-16); }

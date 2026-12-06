@@ -1,0 +1,230 @@
+---
+import Layout from "../../layouts/ByteWiseLayout.astro";
+
+const title = "ByteWise Privacy Policy";
+const description =
+	"ByteWise collects no data. It has no account, analytics, or network access, and your scan results never leave your Mac.";
+---
+
+<Layout title={title} description={description}>
+	<div class="docs">
+		<article class="docs-prose">
+			<h1>Privacy Policy</h1>
+			<p class="lede">
+				ByteWise looks at your disk so you don’t have to, and keeps what it sees to
+				itself. It collects no data, has no account, and does not connect to the
+				internet. This policy explains what the app reads on your Mac and the one way
+				information can reach us: email you choose to send.
+			</p>
+			<p class="caption">Effective 1 December 2026. Last updated 6 December 2026.</p>
+
+			<section id="who">
+				<h2>Who we are</h2>
+				<p>
+					ByteWise is made by Stephen Harrison (Dinsor), Bangkok, Thailand.
+					Privacy questions: <a href="mailto:support@dinsor.org?subject=ByteWise%20privacy">support@dinsor.org</a>.
+				</p>
+			</section>
+
+			<section id="short">
+				<h2>The short version</h2>
+				<ul>
+					<li>ByteWise does not collect, store, or send any personal data.</li>
+					<li>There is no ByteWise account, and the app makes no network connections.</li>
+					<li>We do not use analytics or advertising SDKs, and we do not track you across apps or websites.</li>
+					<li>Scan results stay in memory on your Mac and are discarded when you quit.</li>
+					<li>The only things ByteWise saves are its own settings, on your Mac.</li>
+					<li>ByteWise never deletes files. Anything you remove goes to the Trash.</li>
+					<li>We only see what you email us.</li>
+				</ul>
+			</section>
+
+			<section id="reads">
+				<h2>What ByteWise reads on your Mac</h2>
+				<div class="table-wrap">
+					<table class="table">
+						<thead>
+							<tr>
+								<th scope="col">Data</th>
+								<th scope="col">When</th>
+								<th scope="col">Why</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>File and folder names, sizes, and dates (modified and last opened)</td>
+								<td>When you scan a disk or folder</td>
+								<td>To measure space and show the map, Kinds, Age, and Insights</td>
+							</tr>
+							<tr>
+								<td>Contents of files that are the same size as another file</td>
+								<td>After a scan, to find duplicates</td>
+								<td>To confirm copies are identical with a hash; the contents are not kept</td>
+							</tr>
+							<tr>
+								<td>Disk capacity and free space</td>
+								<td>While the app is open</td>
+								<td>To show how full the disk is</td>
+							</tr>
+							<tr>
+								<td>APFS volume sizes, local Time Machine snapshot dates, and Xcode simulator and runtime lists, using macOS’s own <code>diskutil</code> and <code>simctl</code> tools</td>
+								<td>When you open Storage or Simulators</td>
+								<td>To show space a folder scan can’t see and which simulators can go</td>
+							</tr>
+							<tr>
+								<td>Apps’ sizes and last-opened dates from Spotlight</td>
+								<td>When you open Applications</td>
+								<td>To show which apps are large or unused</td>
+							</tr>
+							<tr>
+								<td>Names of running processes whose working folder is inside a developer folder, using macOS’s <code>lsof</code> tool</td>
+								<td>When you move developer temp folders to the Trash</td>
+								<td>To warn you if a build or dev server is still using the folder</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p>
+					All of this happens on your Mac. ByteWise does not save scan results, keep a
+					history of your files, or send any of it anywhere. When the duplicate finder
+					reads a file, ByteWise restores the file’s “last opened” date so the scan
+					doesn’t change what Age shows.
+				</p>
+			</section>
+
+			<section id="stored">
+				<h2>What ByteWise saves on your Mac</h2>
+				<p>
+					ByteWise keeps a few settings in its own preferences on your Mac, so they
+					are there next time you open it:
+				</p>
+				<ul>
+					<li>Folders you excluded from scans.</li>
+					<li>The order of the list’s columns.</li>
+					<li>In the Mac App Store version, bookmarks for the folders and disks you
+						gave it access to, so it doesn’t ask again.</li>
+				</ul>
+				<p>
+					These never leave your Mac. You can clear exclusions and folder access in
+					ByteWise › Settings, and deleting the app removes them all.
+				</p>
+			</section>
+
+			<section id="network">
+				<h2>Network</h2>
+				<p>
+					ByteWise makes no network connections. The Support and Privacy links in
+					Help open these pages in your web browser, under that browser’s own privacy
+					terms.
+				</p>
+			</section>
+
+			<section id="permissions">
+				<h2>Permissions</h2>
+				<p>
+					macOS protects some folders, such as Desktop, Documents, Downloads, Mail,
+					Photos, and other apps’ data. ByteWise skips them unless you give it Full
+					Disk Access in System Settings › Privacy & Security, and it never scans iCloud
+					Drive or other cloud storage. Full Disk Access lets ByteWise measure those
+					folders; it doesn’t change anything else in this policy. You can turn it off
+					at any time.
+				</p>
+				<p>
+					The Mac App Store version is sandboxed: it reads only the folders and disks
+					you choose in a standard Open panel, and remembers that choice so it doesn’t
+					ask again. You can remove any of them in ByteWise › Settings.
+				</p>
+			</section>
+
+			<section id="trash">
+				<h2>Moving files to the Trash</h2>
+				<p>
+					ByteWise only removes files when you choose items and confirm. They go to the
+					Trash, where you can put them back until you empty it. ByteWise does not
+					empty the Trash or permanently delete anything.
+				</p>
+			</section>
+
+			<section id="email">
+				<h2>Email</h2>
+				<p>
+					If you email support@dinsor.org, we receive your email address, your message,
+					and anything you attach. We use it only to reply and fix problems, and we do
+					not share or sell it. Our email provider processes it on our behalf and is
+					required to protect it to the same standard described here.
+				</p>
+				<p>
+					We keep support email while we handle the issue and for up to 12 months after
+					it is closed, then delete it. You can ask us to delete it sooner.
+				</p>
+			</section>
+
+			<section id="crash">
+				<h2>Crash reports</h2>
+				<p>
+					ByteWise has no crash reporting of its own. If you choose to share analytics
+					with app developers in System Settings › Privacy & Security › Analytics &
+					Improvements, Apple may share crash reports with us under
+					<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple’s privacy policy</a>.
+					These don’t identify you, and we use them only to fix bugs.
+				</p>
+			</section>
+
+			<section id="never">
+				<h2>What we never do</h2>
+				<p>
+					We do not use analytics or advertising SDKs, build profiles, sell data, or
+					track you across other companies’ apps or websites. We do not ask for App
+					Tracking Transparency permission because we do not track you.
+				</p>
+			</section>
+
+			<section id="children">
+				<h2>Children</h2>
+				<p>
+					ByteWise is a general-purpose utility. It collects no personal information
+					from anyone, including children.
+				</p>
+			</section>
+
+			<section id="choices">
+				<h2>Your choices</h2>
+				<ul>
+					<li>Choose which disks and folders to scan.</li>
+					<li>Grant or remove Full Disk Access in System Settings.</li>
+					<li>Restore anything ByteWise moved to the Trash, until you empty it.</li>
+					<li>Ask us to delete support email.</li>
+				</ul>
+				<p>
+					If you are in the EU, UK, California, Thailand, or another jurisdiction with
+					privacy rights, you may have additional rights. Contact us.
+				</p>
+			</section>
+
+			<section id="third-parties">
+				<h2>Third parties</h2>
+				<p>
+					Apple provides the Mac App Store and optional crash reporting under Apple’s
+					privacy policy. Our email provider processes support email on our behalf. We
+					do not use analytics, advertising, or data-broker services.
+				</p>
+			</section>
+
+			<section id="changes">
+				<h2>Changes</h2>
+				<p>
+					We will post changes here and update the date. If a change materially affects
+					your data, we will describe it.
+				</p>
+			</section>
+
+			<section id="contact">
+				<h2>Contact</h2>
+				<p>
+					Questions about privacy:
+					<a href="mailto:support@dinsor.org?subject=ByteWise%20privacy">support@dinsor.org</a>.
+				</p>
+			</section>
+		</article>
+	</div>
+</Layout>

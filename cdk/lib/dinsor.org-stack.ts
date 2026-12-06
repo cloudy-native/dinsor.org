@@ -106,11 +106,14 @@ export class DinsorOrgStack extends Stack {
 		});
 
 		// Deploy website files and invalidate CloudFront cache
+		// Default 128 MiB makes the deploy Lambda crawl through the asset
+		// sync and hit its 15-minute limit. Timeout is already the Lambda max.
 		new BucketDeployment(this, "WebsiteDeployment", {
 			sources: [Source.asset("../dist")],
 			destinationBucket: websiteBucket,
 			distribution: websiteDistribution,
 			distributionPaths: ["/*"],
+			memoryLimit: 1024,
 		});
 
 		// Create DNS records for website

@@ -1,0 +1,206 @@
+---
+import Layout from "../../layouts/AlphaReversiLayout.astro";
+
+const title = "AlphaReversi Support";
+const description =
+	"Help and contact for AlphaReversi, the free Othello game for iPhone and iPad.";
+
+const groups = [
+	{
+		title: "Playing",
+		items: [
+			{
+				q: "How do I play?",
+				a: "Place a disc so that it traps one or more of your opponent's discs in a straight line between your new disc and another of yours. The trapped discs flip to your colour. If you have no legal move, your turn passes. The game ends when neither player can move, and whoever has more discs wins.",
+			},
+			{
+				q: "Which level should I pick?",
+				a: "There are 13 levels, from Starter and Learner through Club and Expert to Max. New players start on Learner. Move up when you win comfortably. The top levels are genuinely strong: they search deeply and solve the endgame.",
+			},
+			{
+				q: "How strong is it?",
+				a: "Very strong at the top. Max is the full engine: deep search, exact endgame play, and up to two seconds a move. The lower levels are gentle on purpose; the top ones are not.",
+			},
+			{
+				q: "What do Hint, Undo, and Analysis do?",
+				a: "Hint shows a move; Undo takes back your last move; Analysis opens the review tools on the current position. Hint and Undo are for computer and same-device games. Analysis is not available in online games.",
+			},
+			{
+				q: "Is there a dark mode?",
+				a: "Yes. Night mode is a separate dim, warm palette. Set it to On, Off, or Auto in Settings; Auto follows system dark mode. Haptics are off at night.",
+			},
+			{
+				q: "What does it need?",
+				a: "An iPhone or iPad with iOS 17 or iPadOS 17 or later. AlphaReversi is free, with no ads and no in-app purchases.",
+			},
+			{
+				q: "Does it work offline?",
+				a: "Yes, except online play. The engine runs on your device.",
+			},
+		],
+	},
+	{
+		title: "Rating and progress",
+		items: [
+			{
+				q: "How does my rating work?",
+				a: "It starts at 1200. Only games against the computer count: friend, online, and practice games are not rated. The first 20 rated games are provisional, so the rating moves faster while it settles. Reset it in Settings › Progress; your history is kept.",
+			},
+			{
+				q: "Why didn't my rating change?",
+				a: "Only finished games against the computer count. Friend, online, and practice games do not change your rating, and a game you leave unfinished is not rated.",
+			},
+			{
+				q: "Does it sync between my devices?",
+				a: "Finished games, review analysis, achievements, rating, and settings sync through iCloud to every iPhone and iPad signed in to the same Apple Account. A game in progress stays on the device that started it; finish it to sync the result. Online games live in Game Center.",
+			},
+			{
+				q: "Will I lose my progress if I delete the app?",
+				a: "Finished games and unlocks come back once iCloud has synced. An unfinished game is stored only on its device, so deleting the app loses it.",
+			},
+			{
+				q: "How do I reset my rating or achievements?",
+				a: "Settings › Progress has Reset rating and Reset achievements. Both ask for confirmation, and your game history is kept.",
+			},
+		],
+	},
+	{
+		title: "Review",
+		items: [
+			{
+				q: "How do I review a game?",
+				a: "After a game, choose Review game. You can also open History. Review shows your winning chances move by move, your mistakes and missed chances, the engine's best move, and lets you try the position again.",
+			},
+			{
+				q: "What do the labels mean?",
+				a: "Best, Good, Inaccuracy, Mistake, and Blunder measure how much a move cost against the engine's choice. In a solved endgame, they measure lost discs. The summary gives accuracy for each side.",
+			},
+			{
+				q: "What is Try again?",
+				a: "It replays the position so you can look for a better move. You get three tries; then the app shows the engine's move.",
+			},
+			{
+				q: "What is Play on from here?",
+				a: "It starts a practice game from that position. Practice games are saved in History but are not rated and do not count for achievements.",
+			},
+		],
+	},
+	{
+		title: "Friends and online",
+		items: [
+			{
+				q: "Can I play with a friend?",
+				a: "Yes, two ways. Friend, same device passes one iPhone or iPad between two players. Play online uses Game Center. Same-device games are not rated.",
+			},
+			{
+				q: "How does online play work?",
+				a: "Play anyone auto-matches you with another player. Invite a friend uses your Game Center friends. One online game at a time. Play-anyone games give each player 30 seconds a move; friend games are untimed. There are no hints, undo, or analysis online.",
+			},
+			{
+				q: "Is online play rated?",
+				a: "No. Online games do not change your rating or count for achievements.",
+			},
+			{
+				q: "Why does it ask for Game Center?",
+				a: "Online play is the only feature that needs Game Center. You can decline and still play the computer and a friend on one device. Inviting a friend asks for access to your Game Center friends so you can pick someone.",
+			},
+			{
+				q: "What happens if my opponent resigns or runs out of time?",
+				a: "The game ends for both players: the opponent's resignation or timeout is recorded as your win. You can find the result in History.",
+			},
+		],
+	},
+	{
+		title: "Achievements",
+		items: [
+			{
+				q: "How many achievements are there?",
+				a: "39: 8 progress, 14 ladder, 7 skill, and 10 hidden Mysteries. Examples include First Flip, Hot Streak, Corner Office, Pure Skill, and Beat Max.",
+			},
+			{
+				q: "What are Mysteries?",
+				a: "Ten hidden achievements. They stay secret until you earn one, so keep playing and see what turns up.",
+			},
+		],
+	},
+	{
+		title: "Privacy and problems",
+		items: [
+			{
+				q: "What data does AlphaReversi collect?",
+				a: "No analytics, ads, or tracking, and no AlphaReversi account. Progress stays in your iCloud; online games use Apple's Game Center. The privacy policy explains both.",
+			},
+			{
+				q: "How do I report a problem?",
+				a: "Settings › Help › Report a problem, or email support@dinsor.org. The in-app report can include your app version, device, iOS version, settings, rating, current game moves, and any crash diagnostics. Nothing is sent unless you send the email.",
+			},
+			{
+				q: "Is it suitable for children?",
+				a: "AlphaReversi is suitable for all ages and does not collect personal information. Online play is optional and handled by Game Center; parents can restrict Game Center multiplayer and friend features with Screen Time.",
+			},
+		],
+	},
+];
+
+const faq = groups.flatMap((group) => group.items);
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faq.map((item) => ({
+		"@type": "Question",
+		name: item.q,
+		acceptedAnswer: {
+			"@type": "Answer",
+			text: item.a,
+		},
+	})),
+};
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd}>
+	<div class="docs">
+		<article class="docs-prose">
+			<h1>AlphaReversi Support</h1>
+			<p class="lede">
+				Help with <a href="/alphareversi/">AlphaReversi</a>, the free Othello
+				game for iPhone and iPad.
+			</p>
+
+			<section id="contact">
+				<h2>Contact</h2>
+				<p>
+					Email <a href="mailto:support@dinsor.org?subject=AlphaReversi">support@dinsor.org</a>.
+					The quickest way is <strong>Report a problem</strong> in Settings › Help,
+					which starts an email with your app and device details already filled in.
+				</p>
+				<p>
+					If you write directly, please include your device, iOS version, app
+					version, and what happened.
+				</p>
+			</section>
+
+			<section id="faq">
+				<h2>Questions</h2>
+				{
+					groups.map((group) => (
+						<div class="faq-group">
+							<h3>{group.title}</h3>
+							<dl class="faq">
+								{group.items.map((item) => (
+									<div class="faq-pair">
+										<dt>{item.q}</dt>
+										<dd>{item.a}</dd>
+									</div>
+								))}
+							</dl>
+						</div>
+					))
+				}
+				<p class="faq-tail">
+					Read the <a href="/alphareversi/privacy/">privacy policy</a>.
+				</p>
+			</section>
+		</article>
+	</div>
+</Layout>

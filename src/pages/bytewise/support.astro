@@ -1,0 +1,201 @@
+---
+import Layout from "../../layouts/ByteWiseLayout.astro";
+
+const title = "ByteWise Support";
+const description = "Help and contact for ByteWise, the disk space analyser for macOS.";
+
+const groups = [
+	{
+		title: "Getting started",
+		items: [
+			{
+				q: "What does ByteWise need?",
+				a: "A Mac with Apple Silicon (M1 or later) running macOS 15 Sequoia or later. ByteWise does not run on Intel Macs.",
+			},
+			{
+				q: "Is ByteWise really free?",
+				a: "Yes, and it will stay free. There’s no trial, subscription, in-app purchase, ads, or paid “Pro” version. Every feature is in the app you download.",
+			},
+			{
+				q: "What should I scan?",
+				a: "Home is a good start: it’s where most of your own files, app data, and developer folders live. Macintosh HD scans the whole startup disk. Choose Folder scans anything else, including an external drive.",
+			},
+			{
+				q: "How do I move around?",
+				a: "Double-click a folder in the list or the map to go straight to it, however deep it is. Use Back and Forward (⌘[ and ⌘]), the Up button (⌘↑), or the breadcrumb at the top to go back. Click the triangle beside a folder to look inside without leaving the current view.",
+			},
+			{
+				q: "What are Space, Kinds, and Age?",
+				a: "Three ways to look at the current folder. Space is the map: a treemap or a radial map where size is area and the biggest items are the brightest. Kinds ranks the kinds of files taking the most space. Age shows what hasn’t been opened or changed in a long time and how much space it takes.",
+			},
+			{
+				q: "Why are sizes different from Finder?",
+				a: "ByteWise counts the space a file actually takes on disk. A file with several hard links is counted once, and files stored in iCloud but not downloaded take no local space, so they count as zero. Finder sometimes shows the file’s length instead.",
+			},
+		],
+	},
+	{
+		title: "Permissions",
+		items: [
+			{
+				q: "Why are some folders marked “Not scanned”?",
+				a: "macOS asks before any app opens protected folders such as Desktop, Documents, Downloads, Mail, Photos, and other apps’ data. To avoid a string of permission prompts, ByteWise skips those folders unless it has Full Disk Access. It also never scans iCloud Drive or other cloud storage, and doesn’t open other drives or network shares inside the folder you scan.",
+			},
+			{
+				q: "How do I give ByteWise Full Disk Access?",
+				a: "Open System Settings › Privacy & Security › Full Disk Access, turn on ByteWise, then rescan. The sidebar has a button that opens the right page. You can turn it off again at any time.",
+			},
+			{
+				q: "Does ByteWise read my files?",
+				a: "To measure space it reads only names, sizes, and dates. The one exception is the duplicate finder, which reads the contents of files that are the same size to confirm they are identical. Nothing it reads leaves your Mac.",
+			},
+		],
+	},
+	{
+		title: "Cleaning up",
+		items: [
+			{
+				q: "Does ByteWise delete anything?",
+				a: "No. Everything you remove goes to the Trash after you confirm, and you can put it back from the Trash until you empty it. The space is freed when you empty the Trash.",
+			},
+			{
+				q: "What counts as Developer temp?",
+				a: "Folders coding tools create and rebuild on demand: node_modules, Rust and Maven target folders, Swift .build, CocoaPods Pods, Python environments and caches, Next.js and similar caches, and Xcode DerivedData. Each one is checked three ways before it’s listed: the name, the project file that creates it right beside it (package.json, Cargo.toml…), and the tool’s own marker inside (a lock file or cache tag). Folders with generic names such as build, dist, or out are never listed on their name alone.",
+			},
+			{
+				q: "Why is node_modules (or .git) shown closed?",
+				a: "Build, dependency, and version-control folders often hold thousands of tiny files. ByteWise measures them but keeps them closed so they don’t swamp the map. Click the triangle, or double-click, to read their full contents.",
+			},
+			{
+				q: "Is it safe to remove app caches?",
+				a: "Apps rebuild their caches when they need them, so it’s generally safe. Quit the app first, and expect it to be a little slower the first time it runs afterwards.",
+			},
+		],
+	},
+	{
+		title: "This Mac",
+		items: [
+			{
+				q: "Why does Docker’s disk look smaller in ByteWise than in Finder?",
+				a: "Docker, OrbStack, and virtual machine disks are sparse files. Finder shows the size they’re allowed to grow to, such as 64 GB, but only the parts that have been written take space. ByteWise shows the space they really use, and lists Finder’s figure alongside.",
+			},
+			{
+				q: "How do I shrink Docker or OrbStack?",
+				a: "Run docker system prune -a in Terminal to remove unused images, containers, and build cache. VMs & Containers in ByteWise lists each tool with the command or setting that frees its space.",
+			},
+			{
+				q: "Which simulators can I remove?",
+				a: "Simulators lists every Xcode simulator grouped by OS version. Ones for an OS version that’s no longer installed can’t run, so they’re listed first and Select Unavailable picks them all. Quit Simulator and Xcode first; removed simulators go to the Trash and Xcode forgets them when it restarts.",
+			},
+			{
+				q: "What is purgeable space?",
+				a: "Space macOS can reclaim by itself when you need it: local Time Machine snapshots, caches, and iCloud files that can be downloaded again. It counts as used until macOS frees it. Storage in ByteWise shows how much there is.",
+			},
+			{
+				q: "Why doesn’t a scan of Macintosh HD add up to the space used?",
+				a: "Some space is in places no folder scan can reach: local Time Machine snapshots, folders ByteWise skips for privacy, and system files no app can read. Storage shows how big that gap is.",
+			},
+		],
+	},
+	{
+		title: "Duplicates",
+		items: [
+			{
+				q: "How does ByteWise know two files are identical?",
+				a: "It groups files by size, compares a hash of the start and end of each, then confirms matches with a full SHA-256 hash of the whole file. Folders count as duplicates when every file and folder name matches all the way down and every file has the same SHA-256 checksum as its counterpart. Build folders shown as one item, such as .git or node_modules, are compared by size and file count.",
+			},
+			{
+				q: "Why aren’t some copies counted as waste?",
+				a: "On APFS, a copied file can be a clone that shares storage with the original. Removing a clone frees almost nothing, so ByteWise doesn’t count clones as duplicates.",
+			},
+			{
+				q: "Which copy should I keep?",
+				a: "Select Extra Copies keeps the oldest copy in each group and selects the rest. ByteWise won’t let you move every copy in a group to the Trash. App data in your Library folder is left out of duplicate results because removing copies there can break apps.",
+			},
+		],
+	},
+	{
+		title: "Age",
+		items: [
+			{
+				q: "How does ByteWise know when I last used something?",
+				a: "It uses the last time each file was opened or changed, as recorded by macOS. A folder’s age is its most recent file, so a folder only counts as old when nothing inside it has been used.",
+			},
+			{
+				q: "Something I used recently shows as old. Why?",
+				a: "macOS doesn’t always record when a file is opened, and some apps open files in ways that don’t update it. Treat Age as a strong hint, and check before removing anything.",
+			},
+		],
+	},
+	{
+		title: "Privacy and problems",
+		items: [
+			{
+				q: "What data does ByteWise collect?",
+				a: "None. ByteWise has no account, analytics, or network access, and it doesn’t save your scan results. The only things it saves are its own settings on your Mac: excluded folders, column order, and the folders you gave it access to. The privacy policy has the details.",
+			},
+			{
+				q: "How do I report a problem?",
+				a: "Email support@dinsor.org with your Mac model, macOS version, ByteWise version (ByteWise › About ByteWise), and what happened. A screenshot helps.",
+			},
+		],
+	},
+];
+
+const faq = groups.flatMap((group) => group.items);
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faq.map((item) => ({
+		"@type": "Question",
+		name: item.q,
+		acceptedAnswer: {
+			"@type": "Answer",
+			text: item.a,
+		},
+	})),
+};
+---
+
+<Layout title={title} description={description} jsonLd={jsonLd}>
+	<div class="docs">
+		<article class="docs-prose">
+			<h1>ByteWise Support</h1>
+			<p class="lede">
+				Help with <a href="/bytewise/">ByteWise</a>, the disk space analyser for macOS.
+			</p>
+
+			<section id="contact">
+				<h2>Contact</h2>
+				<p>
+					Email <a href="mailto:support@dinsor.org?subject=ByteWise">support@dinsor.org</a>.
+					Please include your Mac model, macOS version, ByteWise version, and what
+					happened.
+				</p>
+			</section>
+
+			<section id="faq">
+				<h2>Questions</h2>
+				{
+					groups.map((group) => (
+						<div class="faq-group">
+							<h3>{group.title}</h3>
+							<dl class="faq">
+								{group.items.map((item) => (
+									<div class="faq-pair">
+										<dt>{item.q}</dt>
+										<dd>{item.a}</dd>
+									</div>
+								))}
+							</dl>
+						</div>
+					))
+				}
+				<p class="faq-tail">
+					Read the <a href="/bytewise/privacy/">privacy policy</a>.
+				</p>
+			</section>
+		</article>
+	</div>
+</Layout>
