@@ -33,6 +33,8 @@ export interface Portfolio {
 	featured?: boolean;
 	/** Poetic line for the homepage gallery; omit to keep it off the carousel */
 	galleryCaption?: string;
+	/** 1-based slot in the gallery; omit to follow the grid order */
+	galleryPosition?: number;
 }
 
 /**
@@ -40,14 +42,6 @@ export interface Portfolio {
  * Toggle `featured: true` to promote a project into the featured row.
  */
 export const portfolios: Portfolio[] = [
-	{
-		title: "Pivot",
-		url: "https://pivot.dinsor.org",
-		description: "A tracker for your AI-agent projects. Know which ones are serious. Free, with the source, in your own AWS account.",
-		image: pivotShot,
-		featured: true,
-		galleryCaption: "Not every project is serious.",
-	},
 	{
 		title: "ByteWise",
 		url: "/bytewise/",
@@ -61,6 +55,15 @@ export const portfolios: Portfolio[] = [
 		description: "Othello against a self-taught engine. 13 levels, review, and online play.",
 		image: alphareversiShot,
 		featured: true,
+	},
+	{
+		title: "Pivot",
+		url: "https://pivot.dinsor.org",
+		description: "A tracker for your AI-agent projects. Know which ones are serious. Free, with the source, in your own AWS account.",
+		image: pivotShot,
+		featured: true,
+		galleryCaption: "Not every project is serious.",
+		galleryPosition: 3,
 	},
 	{
 		title: "The Lucid Lens",
@@ -188,4 +191,8 @@ export const portfolios: Portfolio[] = [
 
 export const featuredPortfolios = portfolios.filter((p) => p.featured);
 export const otherPortfolios = portfolios.filter((p) => !p.featured);
-export const galleryPortfolios = portfolios.filter((p) => p.galleryCaption);
+const captioned = portfolios.filter((p) => p.galleryCaption);
+export const galleryPortfolios = captioned.filter((p) => !p.galleryPosition);
+for (const p of captioned.filter((p) => p.galleryPosition).sort((a, b) => a.galleryPosition! - b.galleryPosition!)) {
+	galleryPortfolios.splice(p.galleryPosition! - 1, 0, p);
+}
