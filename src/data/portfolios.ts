@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import pivotShot from "../assets/images/pivot.dinsor.org.png";
 import alphareversiShot from "../assets/images/alphareversi.png";
 import bytewiseShot from "../assets/images/bytewise.png";
 import thelucidlensComShot from "../assets/images/thelucidlens.com.jpg";
@@ -39,6 +40,14 @@ export interface Portfolio {
  * Toggle `featured: true` to promote a project into the featured row.
  */
 export const portfolios: Portfolio[] = [
+	{
+		title: "Pivot",
+		url: "https://pivot.dinsor.org",
+		description: "A tracker for your AI-agent projects. Know which ones are serious. Free, with the source, in your own AWS account.",
+		image: pivotShot,
+		featured: true,
+		galleryCaption: "Not every project is serious.",
+	},
 	{
 		title: "ByteWise",
 		url: "/bytewise/",
