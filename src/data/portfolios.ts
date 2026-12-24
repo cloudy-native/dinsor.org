@@ -1,5 +1,5 @@
 import type { ImageMetadata } from "astro";
-import pivotShot from "../assets/images/pivot.dinsor.org.png";
+import stephenShot from "../assets/images/stephen.cloud.png";
 import alphareversiShot from "../assets/images/alphareversi.png";
 import bytewiseShot from "../assets/images/bytewise.png";
 import thelucidlensComShot from "../assets/images/thelucidlens.com.jpg";
@@ -57,12 +57,12 @@ export const portfolios: Portfolio[] = [
 		featured: true,
 	},
 	{
-		title: "Pivot",
-		url: "https://pivot.dinsor.org",
-		description: "A tracker for your AI-agent projects. Know which ones are serious. Free, with the source, in your own AWS account.",
-		image: pivotShot,
+		title: "Stephen",
+		url: "https://stephen.cloud",
+		description: "Lets you and your AI agents manage projects together. Free, with the source, in your own AWS account.",
+		image: stephenShot,
 		featured: true,
-		galleryCaption: "Not every project is serious.",
+		galleryCaption: "Work with your agents, not around them.",
 		galleryPosition: 3,
 	},
 	{
